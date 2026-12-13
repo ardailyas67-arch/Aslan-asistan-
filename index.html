@@ -3,118 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Aslan OS - Re:Zero</title>
+<title>Echidna OS</title>
 <style>
   :root {
-    --bg: radial-gradient(circle at 50% 15%, #2b184a 0%, #150c26 50%, #090512 100%);
-    --neon: #c084fc;
-    --soft: rgba(192, 132, 252, 0.25);
-    --glow: rgba(192, 132, 252, 0.45);
-    --glass: rgba(26, 16, 46, 0.82);
-    --text: #f3e8ff;
+    --neon: #d8b4fe;
+    --border: rgba(216, 180, 254, 0.35);
+    --glow: rgba(192, 132, 252, 0.5);
+    --card-bg: rgba(24, 15, 42, 0.78);
+    --text: #f5f3ff;
   }
-  body.night { filter: brightness(0.7); }
+  body.night { filter: brightness(0.68); }
+  body.onehand { justify-content: flex-end; padding-top: 26vh; }
+  body.onehand .grid { flex: 0; gap: 6px; }
+  body.onehand .tile { aspect-ratio: 1 / 0.92; padding: 3px 2px; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
   body {
-    background: var(--bg);
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 12px;
-    gap: 10px;
-    user-select: none;
+    background: radial-gradient(circle at 50% 18%, #3b1764 0%, #160b2b 55%, #07040f 100%);
+    background-size: cover; background-position: center; background-attachment: fixed;
+    color: var(--text); min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px 14px; gap: 10px; user-select: none; transition: padding 0.2s ease;
   }
-  .top { display: flex; justify-content: space-between; align-items: center; padding: 4px; }
-  .brand { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; text-shadow: 0 0 10px var(--glow); }
-  .clock { color: #d8b4fe; font-weight: 400; margin-left: 4px; }
-  .shield {
-    background: rgba(20, 50, 35, 0.85); border: 1px solid rgba(74, 222, 128, 0.5);
-    color: #4ade80; padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; cursor: pointer;
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .brand { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; text-shadow: 0 0 12px var(--glow); }
+  .clock { color: #e9d5ff; font-weight: 400; margin-left: 3px; font-size: 14px; }
+  .top-btns { display: flex; gap: 5px; align-items: center; }
+  .pill {
+    background: rgba(16, 48, 32, 0.85); border: 1px solid rgba(74, 222, 128, 0.55);
+    color: #4ade80; padding: 4px 9px; border-radius: 20px; font-size: 10.5px; font-weight: 600; cursor: pointer;
   }
-  .hero { display: flex; align-items: center; gap: 10px; }
+  .pill.purple { background: rgba(45, 22, 78, 0.85); border-color: var(--border); color: #e9d5ff; }
+  .hero { display: flex; align-items: center; gap: 12px; }
   .avatar {
-    width: 56px; height: 56px; min-width: 56px; border-radius: 50%;
-    border: 2px solid var(--neon); box-shadow: 0 0 14px var(--glow);
-    background: linear-gradient(135deg, #f3e8ff, #7e22ce);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 26px; cursor: pointer; overflow: hidden;
+    width: 60px; height: 60px; min-width: 60px; border-radius: 50%;
+    border: 2px solid #e9d5ff; box-shadow: 0 0 16px var(--glow);
+    background: radial-gradient(circle at 30% 30%, #f3e8ff, #581c87);
+    display: flex; align-items: center; justify-content: center; font-size: 26px; cursor: pointer; overflow: hidden;
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; }
   .bubble {
-    flex: 1; background: var(--glass); backdrop-filter: blur(10px);
-    border: 1px solid var(--neon); border-radius: 16px;
-    padding: 10px 13px; font-size: 13px; line-height: 1.4;
-    max-height: 120px; overflow-y: auto;
+    position: relative; flex: 1;
+    background: linear-gradient(135deg, rgba(42, 25, 72, 0.88), rgba(22, 13, 40, 0.9));
+    backdrop-filter: blur(12px); border: 1px solid rgba(216, 180, 254, 0.45);
+    border-radius: 16px; padding: 10px 13px; font-size: 13px; line-height: 1.4; max-height: 110px; overflow-y: auto;
   }
   .ask-row { display: flex; gap: 6px; }
   .ask-row input {
-    flex: 1; background: rgba(15, 9, 28, 0.9); border: 1px solid var(--soft);
-    border-radius: 12px; padding: 9px 12px; color: #fff; font-size: 13px; outline: none;
+    flex: 1; background: rgba(15, 9, 28, 0.88); border: 1px solid var(--border);
+    border-radius: 12px; padding: 8px 12px; color: #fff; font-size: 13px; outline: none;
   }
   .btn-main {
-    background: var(--neon); color: #090512; font-weight: 800;
-    border: none; border-radius: 12px; padding: 9px 14px; font-size: 13px; cursor: pointer;
+    background: linear-gradient(135deg, #e9d5ff, #c084fc); color: #120724; font-weight: 800;
+    border: none; border-radius: 12px; padding: 8px 14px; font-size: 13px; cursor: pointer;
   }
   .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; flex: 1; align-content: center; }
   .tile {
-    background: var(--glass); border: 1px solid rgba(192, 132, 252, 0.4);
-    border-radius: 14px; aspect-ratio: 1 / 1.08;
+    background: var(--card-bg); border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 0 8px rgba(192, 132, 252, 0.1);
+    border-radius: 14px; aspect-ratio: 1 / 1.12;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 4px; padding: 4px 2px; cursor: pointer;
+    gap: 5px; padding: 5px 2px; cursor: pointer;
   }
-  .tile:active { transform: scale(0.92); border-color: #fff; box-shadow: 0 0 14px var(--neon); }
-  .ico { font-size: 20px; }
-  .lbl { font-size: 10px; color: #e9d5ff; text-align: center; line-height: 1.1; }
+  .tile:active { transform: scale(0.92); border-color: #fff; box-shadow: 0 0 16px var(--neon); }
+  .ico { font-size: 21px; }
+  .lbl { font-size: 9.5px; color: #f3e8ff; text-align: center; line-height: 1.1; font-weight: 500; }
   @media (orientation: landscape) {
-    body { flex-direction: row; flex-wrap: wrap; padding: 8px 14px; }
+    body, body.onehand { flex-direction: row; flex-wrap: wrap; padding: 8px 14px; justify-content: space-between; }
     .top { width: 100%; }
-    .left { width: 42%; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding-right: 10px; }
-    .grid { width: 58%; gap: 6px; }
-    .tile { aspect-ratio: auto; padding: 8px 2px; }
+    .left { width: 40%; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding-right: 10px; }
+    .grid { width: 60%; gap: 6px; flex: 1; }
+    .tile { aspect-ratio: auto; padding: 7px 2px; }
   }
   @media (orientation: portrait) { .left { display: flex; flex-direction: column; gap: 8px; } }
   .modal {
-    display: none; position: fixed; inset: 0; background: rgba(5, 2, 12, 0.9);
-    z-index: 99; align-items: center; justify-content: center; padding: 16px;
+    display: none; position: fixed; inset: 0; background: rgba(5, 2, 12, 0.92);
+    z-index: 99; align-items: center; justify-content: center; padding: 14px;
   }
   .card {
     background: #170d2b; border: 1px solid var(--neon); border-radius: 18px;
-    padding: 16px; width: 100%; max-width: 350px; display: flex; flex-direction: column; gap: 10px;
+    padding: 15px; width: 100%; max-width: 370px; max-height: 88vh; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 9px;
   }
   .card h3 { font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
   .card input, .card textarea {
-    width: 100%; background: #0b0514; border: 1px solid var(--soft);
-    color: #fff; padding: 9px; border-radius: 10px; font-size: 13px; outline: none;
+    width: 100%; background: #0b0514; border: 1px solid var(--border);
+    color: #fff; padding: 8px 10px; border-radius: 10px; font-size: 13px; outline: none;
   }
   .btn-sec {
-    background: rgba(255,255,255,0.1); color: #fff; border: 1px solid var(--soft);
-    padding: 8px 12px; border-radius: 10px; font-size: 12px; cursor: pointer;
+    background: rgba(255,255,255,0.09); color: #fff; border: 1px solid var(--border);
+    padding: 7px 6px; border-radius: 10px; font-size: 11px; cursor: pointer; text-align: center;
   }
+  .btn-sec:active { background: var(--neon); color: #090512; font-weight: 700; }
+  .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .sec-title { font-size: 11px; color: #d8b4fe; font-weight: 700; margin-top: 2px; }
   .rh-item {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 6px 8px; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 5px;
+    padding: 6px 8px; background: rgba(255,255,255,0.06); border-radius: 8px; margin-bottom: 5px;
   }
 </style>
 </head>
 <body>
 
 <div class="top">
-  <div class="brand">🦋 Aslan OS <span class="clock" id="clk">13:11</span></div>
-  <div class="shield" id="shld" onclick="togShield()">🛡️ Reklam Kalkanı: Aktif</div>
+  <div class="brand">🦋 Echidna OS <span class="clock" id="clk">10:36</span></div>
+  <div class="top-btns">
+    <div class="pill purple" id="ohBtn" onclick="togOneHand()">🫴 Tek El</div>
+    <div class="pill" id="shld" onclick="togShield()">🛡️ Kalkan: Açık</div>
+  </div>
 </div>
 
 <div class="left">
   <div class="hero">
     <div class="avatar" id="avt" onclick="showM('mApi')">🦋</div>
-    <div class="bubble" id="msg">Bilgi arayışın hiç bitmiyor... En alttaki <b>Sistem</b> butonuna veya kelebeğe (🦋) dokunup API anahtarını gir!</div>
+    <div class="bubble" id="msg">Bilgi arayışın hiç bitmiyor... Benimle ne keşfetmek istersin?</div>
   </div>
   <div class="ask-row">
-    <input type="text" id="inp" placeholder="Aslan Asistan'a sor..." onkeydown="if(event.key==='Enter') runAI()">
+    <input type="text" id="inp" placeholder="Echidna'ya bir soru sor..." onkeydown="if(event.key==='Enter') runAI()">
     <button class="btn-main" onclick="runAI()">Sor</button>
   </div>
 </div>
@@ -130,17 +134,16 @@
   <div class="tile" onclick="openGunluk()"><span class="ico">📖</span><span class="lbl">Cadı Günlüğü</span></div>
   <div class="tile" onclick="showM('mHs')"><span class="ico">🧮</span><span class="lbl">Hesapla</span></div>
   <div class="tile" onclick="togFull()"><span class="ico">⛶</span><span class="lbl">Tam Ekran</span></div>
-  <div class="tile" onclick="togShield()"><span class="ico">🛡️</span><span class="lbl">Reklam Kalkan</span></div>
+  <div class="tile" onclick="togWake()"><span class="ico">💡</span><span class="lbl" id="wkLbl">Ekran Açık</span></div>
 
   <div class="tile" onclick="runAI('Echidna olarak bana ilginç ve şaşırtıcı bir bilgi ver.')"><span class="ico">☕</span><span class="lbl">Echidna Çayı</span></div>
-  <div class="tile" onclick="openApps()"><span class="ico">🔗</span><span class="lbl">Bağlantı</span></div>
-
+  <div class="tile" onclick="runAI('Tek cümlelik keskin bir motivasyon sözü söyle.')"><span class="ico">🗡️</span><span class="lbl">Murasame</span></div>
   <div class="tile" onclick="runAI('Beatrice gibi sanırım diyerek kısa bir tavsiye ver.')"><span class="ico">📚</span><span class="lbl">Beatrice</span></div>
   <div class="tile" onclick="okuPano()"><span class="ico">📋</span><span class="lbl">Pano Oku</span></div>
   <div class="tile" onclick="sayac()"><span class="ico">⏱️</span><span class="lbl">Odak Sayaç</span></div>
 
   <div class="tile" onclick="sesli()"><span class="ico">🎙️</span><span class="lbl">Sesli Not</span></div>
-  <div class="tile" onclick="showM('mLn')"><span class="ico">🔗</span><span class="lbl">Bağlantı</span></div>
+  <div class="tile" onclick="openApps()"><span class="ico">🎮</span><span class="lbl">Uygulamalar</span></div>
   <div class="tile" onclick="document.body.classList.toggle('night')"><span class="ico">🌙</span><span class="lbl">Gece Modu</span></div>
   <div class="tile" onclick="showM('mApi')"><span class="ico">⚙️</span><span class="lbl">Sistem</span></div>
   <div class="tile" onclick="location.reload()"><span class="ico">🔄</span><span class="lbl">Yenile</span></div>
@@ -149,7 +152,7 @@
 <div class="modal" id="mApi"><div class="card">
   <h3><span>⚙️ API & Karakter</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
   <input type="password" id="apiKey" placeholder="AIzaSy... API Anahtarını yapıştır">
-  <label style="font-size:12px;">Avatar Resmi Seç:</label>
+  <label style="font-size:12px;">Echidna Avatar Resmi Seç:</label>
   <input type="file" accept="image/*" onchange="yukleAvt(event)">
   <button class="btn-main" onclick="kaydetApi()">Kaydet</button>
 </div></div>
@@ -167,24 +170,7 @@
 </div></div>
 
 <div class="modal" id="mMs"><div class="card">
-  <h3><span>💬 Hızlı Mesaj</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
-  <input type="text" id="msIn" placeholder="Mesaj konusu...">
-  <button class="btn-main" onclick="const v=document.getElementById('msIn').value;hideM();runAI('Şu konuda kısa mesaj yaz: '+v)">Yaz</button>
-</div></div>
-
-<div class="modal" id="mBg"><div class="card">
-  <h3><span>🎨 Arka Plan</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
-  <input type="file" accept="image/*" onchange="yukleBg(event)">
-  <button class="btn-sec" onclick="localStorage.removeItem('bg');location.reload()">Sıfırla</button>
-</div></div>
-
-<div class="modal" id="mTl"><div class="card">
-  <h3><span>📞 Tuş Takımı</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
-  <input type="tel" id="tlIn" placeholder="05XX...">
-  <button class="btn-main" onclick="location.href='tel:'+document.getElementById('tlIn').value">Ara</button>
-</div></div>
-                             <div class="modal" id="mRh"><div class="card">
-  <h3><span>📒 Rehberim</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+="cursor:pointer" onclick="hideM()">✖</span></h3>
   <div id="rhList" style="max-height:110px;overflow-y:auto;font-size:12px;"></div>
   <input type="text" id="rhAd" placeholder="İsim">
   <input type="tel" id="rhNo" placeholder="Numara">
