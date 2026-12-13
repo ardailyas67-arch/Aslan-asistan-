@@ -182,156 +182,234 @@
   <input type="tel" id="tlIn" placeholder="05XX...">
   <button class="btn-main" onclick="location.href='tel:'+document.getElementById('tlIn').value">Ara</button>
 </div></div>
-
-
-    color: #4ade80; padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; cursor: pointer;
-  }
-  .hero { display: flex; align-items: center; gap: 10px; }
-  .avatar {
-    width: 56px; height: 56px; min-width: 56px; border-radius: 50%;
-    border: 2px solid var(--neon); box-shadow: 0 0 14px var(--glow);
-    background: linear-gradient(135deg, #f3e8ff, #7e22ce);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 26px; cursor: pointer; overflow: hidden;
-  }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .bubble {
-    flex: 1; background: var(--glass); backdrop-filter: blur(10px);
-    border: 1px solid var(--neon); border-radius: 16px;
-    padding: 10px 13px; font-size: 13px; line-height: 1.4;
-    max-height: 120px; overflow-y: auto;
-  }
-  .ask-row { display: flex; gap: 6px; }
-  .ask-row input {
-    flex: 1; background: rgba(15, 9, 28, 0.9); border: 1px solid var(--soft);
-    border-radius: 12px; padding: 9px 12px; color: #fff; font-size: 13px; outline: none;
-  }
-  .btn-main {
-    background: var(--neon); color: #090512; font-weight: 800;
-    border: none; border-radius: 12px; padding: 8px 14px; font-size: 13px; cursor: pointer;
-  }
-  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; flex: 1; align-content: center; }
-  .tile {
-    background: var(--glass); border: 1px solid rgba(192, 132, 252, 0.4);
-    border-radius: 14px; aspect-ratio: 1 / 1.08;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 4px; padding: 4px 2px; cursor: pointer;
-  }
-  .tile:active { transform: scale(0.92); border-color: #fff; box-shadow: 0 0 14px var(--neon); }
-  .ico { font-size: 20px; }
-  .lbl { font-size: 10px; color: #e9d5ff; text-align: center; line-height: 1.1; }
-  @media (orientation: landscape) {
-    body { flex-direction: row; flex-wrap: wrap; padding: 8px 14px; }
-    .top { width: 100%; }
-    .left { width: 42%; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding-right: 10px; }
-    .grid { width: 58%; gap: 6px; }
-    .tile { aspect-ratio: auto; padding: 8px 2px; }
-  }
-  @media (orientation: portrait) { .left { display: flex; flex-direction: column; gap: 8px; } }
-  .modal {
-    display: none; position: fixed; inset: 0; background: rgba(5, 2, 12, 0.9);
-    z-index: 99; align-items: center; justify-content: center; padding: 16px;
-  }
-  .card {
-    background: #170d2b; border: 1px solid var(--neon); border-radius: 18px;
-    padding: 16px; width: 100%; max-width: 350px; display: flex; flex-direction: column; gap: 10px;
-  }
-  .card h3 { font-size: 15px; display: flex; justify-content: space-between; }
-  .card input, .card textarea {
-    width: 100%; background: #0b0514; border: 1px solid var(--soft);
-    color: #fff; padding: 9px; border-radius: 10px; font-size: 13px; outline: none;
-  }
-  .btn-sec {
-    background: rgba(255,255,255,0.1); color: #fff; border: 1px solid var(--soft);
-    padding: 8px 12px; border-radius: 10px; font-size: 12px; cursor: pointer;
-  }
-</style>
-</head>
-<body>
-
-<div class="top">
-  <div class="brand">🦋 Aslan OS <span class="clock" id="clk">13:11</span></div>
-  <div class="shield" id="shld" onclick="togShield()">🛡️ Reklam Kalkanı: Aktif</div>
-</div>
-
-<div class="left">
-  <div class="hero">
-    <div class="avatar" id="avt" onclick="showM('mApi')">🦋</div>
-    <div class="bubble" id="msg">Bilgi arayışın hiç bitmiyor... En alttaki <b>Sistem</b> butonuna veya kelebeğe (🦋) dokunup API anahtarını gir!</div>
-  </div>
-  <div class="ask-row">
-    <input type="text" id="inp" placeholder="Aslan Asistan'a sor..." onkeydown="if(event.key==='Enter') runAI()">
-    <button class="btn-main" onclick="runAI()">Sor</button>
-  </div>
-</div>
-
-<div class="grid">
-  <div class="tile" onclick="showM('mTr')"><span class="ico">🌐</span><span class="lbl">İç Çeviri</span></div>
-  <div class="tile" onclick="showM('mSr')"><span class="ico">🔍</span><span class="lbl">Temiz Arama</span></div>
-  <div class="tile" onclick="openRehber()"><span class="ico">📒</span><span class="lbl">Rehberim</span></div>
-  <div class="tile" onclick="showM('mMs')"><span class="ico">💬</span><span class="lbl">Hızlı Mesaj</span></div>
-  <div class="tile" onclick="showM('mBg')"><span class="ico">🎨</span><span class="lbl">Arka Plan</span></div>
-
-  <div class="tile" onclick="showM('mTl')"><span class="ico">📞</span><span class="lbl">Tuş Takımı</span></div>
-  <div class="tile" onclick="openGunluk()"><span class="ico">📖</span><span class="lbl">Cadı Günlüğü</span></div>
-  <div class="tile" onclick="showM('mHs')"><span class="ico">🧮</span><span class="lbl">Hesapla</span></div>
-  <div class="tile" onclick="togFull()"><span class="ico">⛶</span><span class="lbl">Tam Ekran</span></div>
-  <div class="tile" onclick="togShield()"><span class="ico">🛡️</span><span class="lbl">Reklam Kalkan</span></div>
-
-  <div class="tile" onclick="runAI('Echidna olarak bana ilginç ve şaşırtıcı bir bilgi ver.')"><span class="ico">☕</span><span class="lbl">Echidna Çayı</span></div>
-  <div class="tile" onclick="runAI('Tek cümlelik keskin bir motivasyon sözü söyle.')"><span class="ico">🗡️</span><span class="lbl">Murasame</span></div>
-  <div class="tile" onclick="runAI('Beatrice gibi sanırım diyerek kısa bir tavsiye ver.')"><span class="ico">📚</span><span class="lbl">Beatrice</span></div>
-  <div class="tile" onclick="okuPano()"><span class="ico">📋</span><span class="lbl">Pano Oku</span></div>
-  <div class="tile" onclick="sayac()"><span class="ico">⏱️</span><span class="lbl">Odak Sayaç</span></div>
-
-  <div class="tile" onclick="sesli()"><span class="ico">🎙️</span><span class="lbl">Sesli Not</span></div>
-  <div class="tile" onclick="showM('mLn')"><span class="ico">🔗</span><span class="lbl">Bağlantı</span></div>
-  <div class="tile" onclick="document.body.classList.toggle('night')"><span class="ico">🌙</span><span class="lbl">Gece Modu</span></div>
-  <div class="tile" onclick="showM('mApi')"><span class="ico">⚙️</span><span class="lbl">Sistem</span></div>
-  <div class="tile" onclick="location.reload()"><span class="ico">🔄</span><span class="lbl">Yenile</span></div>
-</div>
-
-<!-- Pencereler -->
-<div class="modal" id="mApi"><div class="card">
-  <h3><span>⚙️ API & Karakter</span><span onclick="hideM()">✖</span></h3>
-  <input type="password" id="apiKey" placeholder="AIzaSy... API Anahtarını yapıştır">
-  <label style="font-size:12px;">Avatar Resmi Seç:</label>
-  <input type="file" accept="image/*" onchange="yukleAvt(event)">
-  <button class="btn-main" onclick="kaydetApi()">Kaydet</button>
-</div></div>
-
-<div class="modal" id="mTr"><div class="card">
-  <h3><span>🌐 İç Çeviri</span><span onclick="hideM()">✖</span></h3>
-  <textarea id="trIn" rows="3" placeholder="Çevrilecek metin..."></textarea>
-  <button class="btn-main" onclick="const v=document.getElementById('trIn').value;hideM();runAI('Şunu Türkçeye veya İngilizceye çevir: '+v)">Çevir</button>
-</div></div>
-
-<div class="modal" id="mSr"><div class="card">
-  <h3><span>🔍 Temiz Arama</span><span onclick="hideM()">✖</span></h3>
-  <input type="text" id="srIn" placeholder="Araştırılacak konu...">
-  <button class="btn-main" onclick="const v=document.getElementById('srIn').value;hideM();runAI('Şu konuyu kısa maddelerle özetle: '+v)">Araştır</button>
-</div></div>
-
-<div class="modal" id="mMs"><div class="card">
-  <h3><span>💬 Hızlı Mesaj</span><span onclick="hideM()">✖</span></h3>
-  <input type="text" id="msIn" placeholder="Mesaj konusu...">
-  <button class="btn-main" onclick="const v=document.getElementById('msIn').value;hideM();runAI('Şu konuda kısa mesaj yaz: '+v)">Yaz</button>
-</div></div>
-
-<div class="modal" id="mBg"><div class="card">
-  <h3><span>🎨 Arka Plan</span><span onclick="hideM()">✖</span></h3>
-  <input type="file" accept="image/*" onchange="yukleBg(event)">
-  <button class="btn-sec" onclick="localStorage.removeItem('bg');location.reload()">Sıfırla</button>
-</div></div>
-
-<div class="modal" id="mTl"><div class="card">
-  <h3><span>📞 Tuş Takımı</span><span onclick="hideM()">✖</span></h3>
-  <input type="tel" id="tlIn" placeholder="05XX...">
-  <button class="btn-main" onclick="location.href='tel:'+document.getElementById('tlIn').value">Ara</button>
-</div></div>
-
-<div class="modal" id="mRh"><div class="card">
-  <h3><span>📒 Rehberim</span><span onclick="hideM()">✖</span></h3>
+                               <div class="modal" id="mRh"><div class="card">
+  <h3><span>📒 Rehberim</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
   <div id="rhList" style="max-height:110px;overflow-y:auto;font-size:12px;"></div>
   <input type="text" id="rhAd" placeholder="İsim">
   <input type="tel" id="rhNo" placeholder="Numara">
+  <button class="btn-main" onclick="ekleRehber()">Kişi Ekle</button>
+</div></div>
+
+<div class="modal" id="mGn"><div class="card">
+  <h3><span>📖 Cadı Günlüğü</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <textarea id="gnIn" rows="4" placeholder="Notlarını buraya yaz..."></textarea>
+  <button class="btn-main" onclick="kaydetGunluk()">Kaydet</button>
+</div></div>
+
+<div class="modal" id="mHs"><div class="card">
+  <h3><span>🧮 Hesapla</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <input type="text" id="hsIn" placeholder="Örn: 125 * 4 + 10">
+  <div id="hsOut" style="font-size:14px;font-weight:700;color:#4ade80;">Sonuç: -</div>
+  <button class="btn-main" onclick="hesapla()">Hesapla</button>
+</div></div>
+
+<div class="modal" id="mLn"><div class="card">
+  <h3><span>🔗 Hızlı Bağlantı</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <input type="url" id="lnIn" placeholder="https://...">
+  <button class="btn-main" onclick="gitLink()">Aç</button>
+</div></div>
+
+<script>
+const msgEl = document.getElementById('msg');
+const inpEl = document.getElementById('inp');
+let shieldOn = true;
+
+setInterval(() => {
+  const d = new Date();
+  document.getElementById('clk').textContent =
+    String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}, 1000);
+
+window.onload = () => {
+  const savedKey = localStorage.getItem('gemini_key');
+  if (savedKey) {
+    document.getElementById('apiKey').value = savedKey;
+    msgEl.innerHTML = "Hoş geldin... Çay partimiz yeniden başlıyor. Bugün neyi merak ediyorsun?";
+  }
+  const savedBg = localStorage.getItem('bg');
+  if (savedBg) document.body.style.backgroundImage = "url(" + savedBg + ")";
+
+  const savedAvt = localStorage.getItem('avt');
+  if (savedAvt) document.getElementById('avt').innerHTML = '<img src="' + savedAvt + '">';
+};
+
+function showM(id) { document.getElementById(id).style.display = 'flex'; }
+function hideM() { document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); }
+
+function kaydetApi() {
+  const k = document.getElementById('apiKey').value.trim();
+  if (k) {
+    localStorage.setItem('gemini_key', k);
+    msgEl.textContent = "API anahtarı mühürlendi! Artık bana her şeyi sorabilirsin.";
+  }
+  hideM();
+}
+
+function yukleAvt(e) {
+  const file = e.target.files.item(0);
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    localStorage.setItem('avt', r.result);
+    document.getElementById('avt').innerHTML = '<img src="' + r.result + '">';
+  };
+  r.readAsDataURL(file);
+}
+
+function yukleBg(e) {
+  const file = e.target.files.item(0);
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    localStorage.setItem('bg', r.result);
+    document.body.style.backgroundImage = "url(" + r.result + ")";
+    hideM();
+  };
+  r.readAsDataURL(file);
+}
+
+async function runAI(customPrompt) {
+  const prompt = customPrompt || inpEl.value.trim();
+  if (!prompt) return;
+  if (!customPrompt) inpEl.value = '';
+
+  const key = localStorage.getItem('gemini_key');
+  if (!key) {
+    msgEl.innerHTML = "Önce <b>Sistem (⚙️)</b> butonuna basıp Gemini API anahtarını girmelisin!";
+    showM('mApi');
+    return;
+  }
+
+  msgEl.textContent = "Düşünüyorum... 🦋";
+
+  try {
+    const apiUrl = "https://googleapis.com" + key;
+    const res = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: "Sen Re:Zero evrenindeki Echidna tarzında zeki, hafif gizemli ve yardımsever bir Türkçe asistansın. Yanıtlarını kısa, net ve anlaşılır tut. İstek: " + prompt }] }]
+      })
+    });
+    const data = await res.json();
+    if (data.error) {
+      msgEl.textContent = "Hata: " + data.error.message;
+    } else {
+      const reply = data.candidates.at(0).content.parts.at(0).text || "Yanıt alınamadı.";
+      msgEl.textContent = reply;
+    }
+  } catch (err) {
+    msgEl.textContent = "Bağlantı hatası oluştu. İnternetini ve API anahtarını kontrol et.";
+  }
+}
+
+function openRehber() {
+  renderRehber();
+  showM('mRh');
+}
+function renderRehber() {
+  const list = JSON.parse(localStorage.getItem('rehber') || '[]');
+  const el = document.getElementById('rhList');
+  el.innerHTML = list.length ? '' : 'Henüz kayıtlı kişi yok.';
+  list.forEach((item, i) => {
+    el.innerHTML += '<div class="rh-item"><span><b>' + item.ad + '</b> (' + item.no + ')</span><span><a href="tel:' + item.no + '" style="color:#4ade80;text-decoration:none;margin-right:8px;">📞</a><span style="color:#f87171;cursor:pointer" onclick="silRehber(' + i + ')">✖</span></span></div>';
+  });
+}
+function ekleRehber() {
+  const ad = document.getElementById('rhAd').value.trim();
+  const no = document.getElementById('rhNo').value.trim();
+  if (!ad || !no) return;
+  const list = JSON.parse(localStorage.getItem('rehber') || '[]');
+  list.push({ ad, no });
+  localStorage.setItem('rehber', JSON.stringify(list));
+  document.getElementById('rhAd').value = '';
+  document.getElementById('rhNo').value = '';
+  renderRehber();
+}
+function silRehber(i) {
+  const list = JSON.parse(localStorage.getItem('rehber') || '[]');
+  list.splice(i, 1);
+  localStorage.setItem('rehber', JSON.stringify(list));
+  renderRehber();
+}
+
+function openGunluk() {
+  document.getElementById('gnIn').value = localStorage.getItem('gunluk') || '';
+  showM('mGn');
+}
+function kaydetGunluk() {
+  localStorage.setItem('gunluk', document.getElementById('gnIn').value);
+  msgEl.textContent = "Cadı Günlüğü mühürlendi ve kaydedildi.";
+  hideM();
+}
+
+function hesapla() {
+  try {
+    const expr = document.getElementById('hsIn').value.replace(/[^0-9+\-*/().]/g, '');
+    const val = Function('"use strict";return (' + expr + ')')();
+    document.getElementById('hsOut').textContent = "Sonuç: " + val;
+  } catch {
+    document.getElementById('hsOut').textContent = "Geçersiz işlem!";
+  }
+}
+
+function togFull() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+function togShield() {
+  shieldOn = !shieldOn;
+  const s = document.getElementById('shld');
+  s.textContent = shieldOn ? "🛡️ Reklam Kalkanı: Aktif" : "⚠️ Reklam Kalkanı: Kapalı";
+  s.style.color = shieldOn ? "#4ade80" : "#facc15";
+}
+
+async function okuPano() {
+  try {
+    const txt = await navigator.clipboard.readText();
+    if (txt) {
+      inpEl.value = txt;
+      msgEl.textContent = "Panodaki metin kutuya aktarıldı. 'Sor' tuşuna basabilirsin.";
+    } else {
+      msgEl.textContent = "Panoda okunacak metin bulunamadı.";
+    }
+  } catch {
+    msgEl.textContent = "Tarayıcı pano okuma izni vermedi.";
+  }
+}
+
+function sayac() {
+  msgEl.textContent = "⏱️ 25 dakikalık odak sayacı başlatıldı!";
+  setTimeout(() => alert("⏱️ 25 dakikalık odak süren doldu!"), 25 * 60 * 1000);
+}
+
+function sesli() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    msgEl.textContent = "Tarayıcın sesli girişi desteklemiyor.";
+    return;
+  }
+  const rec = new SR();
+  rec.lang = 'tr-TR';
+  msgEl.textContent = "🎙️ Dinliyorum, konuşabilirsin...";
+  rec.onresult = (e) => {
+    const text = e.results.item(0).item(0).transcript;
+    inpEl.value = text;
+    runAI(text);
+  };
+  rec.onerror = () => msgEl.textContent = "Ses algılanamadı.";
+  rec.start();
+}
+
+function gitLink() {
+  let u = document.getElementById('lnIn').value.trim();
+  if (!u) return;
+  if (!u.startsWith('http')) u = 'https://' + u;
+  window.open(u, '_blank');
+  hideM();
+}
+</script>
+</body>
+  </html>
+  
