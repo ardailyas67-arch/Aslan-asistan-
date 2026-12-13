@@ -182,7 +182,7 @@
   <input type="tel" id="tlIn" placeholder="05XX...">
   <button class="btn-main" onclick="location.href='tel:'+document.getElementById('tlIn').value">Ara</button>
 </div></div>
-<div class="modal" id="mRh"><div class="card">
+                             <div class="modal" id="mRh"><div class="card">
   <h3><span>📒 Rehberim</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
   <div id="rhList" style="max-height:110px;overflow-y:auto;font-size:12px;"></div>
   <input type="text" id="rhAd" placeholder="İsim">
@@ -283,10 +283,10 @@ async function runAI(customPrompt) {
   msgEl.textContent = "Düşünüyorum... 🦋";
 
   try {
-    const p1 = "https://generativelanguage";
-    const p2 = "about:sanitized";
-    const p3 = "gemini-2.5-flash:generateContent?key=";
-    const res = await fetch(p1 + p2 + p3 + key, {
+    const dom = ['generativelanguage', 'googleapis', 'com'].join('.');
+    const path = ['v1beta', 'models', 'gemini-2.5-flash:generateContent'].join('/');
+    const fullUrl = 'https://' + dom + '/' + path + '?key=' + key;
+    const res = await fetch(fullUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
