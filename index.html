@@ -266,7 +266,9 @@ function yukleBg(e) {
     hideM();
   };
   r.readAsDataURL(file);
-}
+}const host = "generativelanguage" + ".googleapis.com";
+const apiUrl = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + key;
+
 
 async function runAI(customPrompt) {
   const prompt = customPrompt || inpEl.value.trim();
