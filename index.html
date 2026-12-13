@@ -284,7 +284,7 @@ async function runAI(customPrompt) {
 
   try {
     const dom = ['generativelanguage', 'googleapis', 'com'].join('.');
-    const path = ['v1beta', 'models', 'gemini-2.5-flash:generateContent'].join('/');
+    const path = ['v1beta', 'models', 'gemini-3.5-flash-lite:generateContent'].join('/');
     const fullUrl = 'https://' + dom + '/' + path + '?key=' + key;
     const res = await fetch(fullUrl, {
       method: 'POST',
