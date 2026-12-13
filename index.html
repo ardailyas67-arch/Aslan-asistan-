@@ -121,7 +121,7 @@
   <div class="os-brand">
     <span>🦋</span>
     <span>Aslan OS</span>
-    <span class="os-clock" id="clockText">12:51</span>
+    <span class="os-clock" id="clockText">12:55</span>
   </div>
   <div class="shield-pill" id="shieldBadge" onclick="toggleShield()">
     <span>🛡️</span>
@@ -142,7 +142,6 @@
   </div>
 </div>
 
-<!-- 5x4 Sabit 20 Buton Izgarası -->
 <div class="grid-5x4">
   <div class="app-tile" onclick="openBox('transBox')"><span class="tile-ico">🌐</span><span class="lbl">İç Çeviri</span></div>
   <div class="app-tile" onclick="openBox('searchBox')"><span class="tile-ico">🔍</span><span class="lbl">Temiz Arama</span></div>
@@ -169,7 +168,6 @@
   <div class="app-tile" onclick="location.reload()"><span class="tile-ico">🔄</span><span class="lbl">Yenile</span></div>
 </div>
 
-<!-- API ve Sistem Modalı -->
 <div class="modal-overlay" id="apiBox">
   <div class="modal-box">
     <h3><span>⚙️ Sistem & API Anahtarı</span><span style="cursor:pointer" onclick="closeBoxes()">✖</span></h3>
@@ -184,7 +182,6 @@
   </div>
 </div>
 
-<!-- Çeviri Modalı -->
 <div class="modal-overlay" id="transBox">
   <div class="modal-box">
     <h3><span>🌐 İç Çeviri</span><span style="cursor:pointer" onclick="closeBoxes()">✖</span></h3>
@@ -192,3 +189,5 @@
     <button class="ask-btn" style="padding:9px;" onclick="const t=document.getElementById('transTxt').value; closeBoxes(); askGemini('Şu metni Türkçeye veya İngilizceye çevir: '+t)">Çevir</button>
   </div>
 </div>
+
+<div class="modal-overlay" id="searchBox">
