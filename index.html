@@ -8,76 +8,49 @@
   :root {
     --neon: #d8b4fe;
     --border: rgba(216, 180, 254, 0.35);
-    --glow: rgba(192, 132, 252, 0.55);
-    --card-bg: rgba(24, 15, 42, 0.76);
-    --text: #f5f3ff;
+    --glow: rgba(192, 132, 252, 0.5);
+    --card: rgba(24, 15, 42, 0.8);
+    --txt: #f5f3ff;
   }
-  body.night { filter: brightness(0.68); }
-  body.onehand { justify-content: flex-end; padding-top: 26vh; }
-  body.onehand .grid { flex: 0; gap: 6px; }
-  body.onehand .tile { aspect-ratio: 1 / 0.9; padding: 3px 2px; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
   body {
-    background-color: #090514;
-    background-image:
-      radial-gradient(circle at 50% 18%, rgba(88, 28, 135, 0.5) 0%, rgba(19, 10, 38, 0.88) 55%, #06030d 100%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='400' height='700' viewBox='0 0 400 700'%3E%3Cg fill='none' stroke='%23c084fc' stroke-opacity='0.11' stroke-width='1'%3E%3Ccircle cx='200' cy='180' r='145'/%3E%3Ccircle cx='200' cy='180' r='115' stroke-dasharray='6 6'/%3E%3Cpolygon points='200,35 325,252 75,252'/%3E%3Cpolygon points='200,325 325,108 75,108'/%3E%3Ccircle cx='200' cy='520' r='165'/%3E%3Ccircle cx='200' cy='520' r='130' stroke-dasharray='4 8'/%3E%3C/g%3E%3C/svg%3E");
+    background: radial-gradient(circle at 50% 18%, #3b1764 0%, #160b2b 55%, #07040f 100%);
     background-size: cover; background-position: center; background-attachment: fixed;
-    color: var(--text); min-height: 100vh;
-    display: flex; flex-direction: column; justify-content: space-between;
-    padding: 12px 14px; gap: 10px; user-select: none; transition: padding 0.2s ease;
+    color: var(--txt); min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: space-between; padding: 12px 14px; gap: 10px; user-select: none;
   }
+  body.night { filter: brightness(0.68); }
+  body.onehand { justify-content: flex-end; padding-top: 25vh; }
+  body.onehand .grid { flex: 0; gap: 6px; }
+  body.onehand .tile { aspect-ratio: 1 / 0.9; padding: 3px 2px; }
+  .bg-svg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.14; }
   .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
   .brand { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; text-shadow: 0 0 12px var(--glow); }
   .clock { color: #e9d5ff; font-weight: 400; margin-left: 3px; font-size: 14px; }
-  .top-btns { display: flex; gap: 5px; align-items: center; }
-  .pill {
-    background: rgba(16, 48, 32, 0.88); border: 1px solid rgba(74, 222, 128, 0.55);
-    color: #4ade80; padding: 4px 9px; border-radius: 20px; font-size: 10.5px; font-weight: 600; cursor: pointer;
-  }
-  .pill.purple { background: rgba(45, 22, 78, 0.88); border-color: var(--border); color: #e9d5ff; }
+  .top-btns { display: flex; gap: 5px; }
+  .pill { background: rgba(16, 48, 32, 0.88); border: 1px solid rgba(74, 222, 128, 0.55); color: #4ade80; padding: 4px 9px; border-radius: 20px; font-size: 10.5px; font-weight: 600; cursor: pointer; }
+  .pill.purp { background: rgba(45, 22, 78, 0.88); border-color: var(--border); color: #e9d5ff; }
   .hero { display: flex; align-items: center; gap: 12px; }
-  .avatar {
-    width: 60px; height: 60px; min-width: 60px; border-radius: 50%;
-    border: 2px solid #e9d5ff; box-shadow: 0 0 16px var(--glow);
-    background: radial-gradient(circle at 30% 30%, #f3e8ff, #581c87);
-    display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden;
-  }
+  .avatar { width: 60px; height: 60px; min-width: 60px; border-radius: 50%; border: 2px solid #e9d5ff; box-shadow: 0 0 16px var(--glow); background: radial-gradient(circle at 30% 30%, #f3e8ff, #581c87); display: flex; align-items: center; justify-content: center; font-size: 26px; cursor: pointer; overflow: hidden; }
   .avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .bubble {
-    position: relative; flex: 1;
-    background: linear-gradient(135deg, rgba(42, 25, 72, 0.88), rgba(22, 13, 40, 0.92));
-    backdrop-filter: blur(12px); border: 1px solid rgba(216, 180, 254, 0.45);
-    border-radius: 16px; padding: 10px 13px; font-size: 13px; line-height: 1.4; max-height: 110px; overflow-y: auto;
-  }
+  .bubble { flex: 1; background: linear-gradient(135deg, rgba(42, 25, 72, 0.88), rgba(22, 13, 40, 0.92)); backdrop-filter: blur(12px); border: 1px solid rgba(216, 180, 254, 0.45); border-radius: 16px; padding: 10px 13px; font-size: 13px; line-height: 1.4; max-height: 110px; overflow-y: auto; }
   .ask-row { display: flex; gap: 6px; }
-  .ask-row input {
-    flex: 1; background: rgba(15, 9, 28, 0.88); border: 1px solid var(--border);
-    border-radius: 12px; padding: 8px 12px; color: #fff; font-size: 13px; outline: none;
-  }
-  .btn-main {
-    background: linear-gradient(135deg, #e9d5ff, #c084fc); color: #120724; font-weight: 800;
-    border: none; border-radius: 12px; padding: 8px 14px; font-size: 13px; cursor: pointer;
-  }
+  .ask-row input { flex: 1; background: rgba(15, 9, 28, 0.88); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; color: #fff; font-size: 13px; outline: none; }
+  .btn-main { background: linear-gradient(135deg, #e9d5ff, #c084fc); color: #120724; font-weight: 800; border: none; border-radius: 12px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
   .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; flex: 1; align-content: center; }
-  .tile {
-    position: relative; background: var(--card-bg); border: 1px solid var(--border);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 0 8px rgba(192, 132, 252, 0.12);
-    border-radius: 14px; aspect-ratio: 1 / 1.12;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 5px; padding: 5px 2px; cursor: pointer;
-  }
-  .tile::after {
-    content: ''; position: absolute; inset: 3px; border-radius: 10px;
-    border: 1px solid rgba(243, 232, 255, 0.14); pointer-events: none;
-  }
+  .tile { position: relative; background: var(--card); border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.45); border-radius: 14px; aspect-ratio: 1 / 1.12; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 5px 2px; cursor: pointer; }
+  .tile::after { content: ''; position: absolute; inset: 3px; border-radius: 10px; border: 1px solid rgba(243, 232, 255, 0.14); pointer-events: none; }
   .tile:active { transform: scale(0.92); border-color: #fff; box-shadow: 0 0 16px var(--neon); }
-  .tile svg {
-    width: 25px; height: 25px; stroke: #e9d5ff; stroke-width: 1.5;
-    fill: none; stroke-linecap: round; stroke-linejoin: round;
-    filter: drop-shadow(0 0 5px rgba(192, 132, 252, 0.7));
-  }
+  .tile svg { width: 24px; height: 24px; stroke: #e9d5ff; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(192,132,252,0.7)); }
   .lbl { font-size: 9.5px; color: #f3e8ff; text-align: center; line-height: 1.1; font-weight: 500; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(5, 2, 12, 0.92); z-index: 99; align-items: center; justify-content: center; padding: 14px; }
+  .card { background: #170d2b; border: 1px solid var(--neon); border-radius: 18px; padding: 15px; width: 100%; max-width: 370px; max-height: 88vh; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+  .card h3 { font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .card input, .card textarea { width: 100%; background: #0b0514; border: 1px solid var(--border); color: #fff; padding: 8px 10px; border-radius: 10px; font-size: 13px; outline: none; }
+  .btn-sec { background: rgba(255,255,255,0.09); color: #fff; border: 1px solid var(--border); padding: 7px 6px; border-radius: 10px; font-size: 11px; cursor: pointer; text-align: center; }
+  .qgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .stitle { font-size: 11px; color: #d8b4fe; font-weight: 700; margin-top: 2px; }
+  .item-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; background: rgba(255,255,255,0.06); border-radius: 8px; margin-bottom: 5px; }
   @media (orientation: landscape) {
     body, body.onehand { flex-direction: row; flex-wrap: wrap; padding: 8px 14px; justify-content: space-between; }
     .top { width: 100%; }
@@ -86,51 +59,27 @@
     .tile { aspect-ratio: auto; padding: 7px 2px; }
   }
   @media (orientation: portrait) { .left { display: flex; flex-direction: column; gap: 8px; } }
-  .modal {
-    display: none; position: fixed; inset: 0; background: rgba(5, 2, 12, 0.92);
-    z-index: 99; align-items: center; justify-content: center; padding: 14px;
-  }
-  .card {
-    background: #170d2b; border: 1px solid var(--neon); border-radius: 18px;
-    padding: 15px; width: 100%; max-width: 370px; max-height: 88vh; overflow-y: auto;
-    display: flex; flex-direction: column; gap: 9px;
-  }
-  .card h3 { font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
-  .card input, .card textarea {
-    width: 100%; background: #0b0514; border: 1px solid var(--border);
-    color: #fff; padding: 8px 10px; border-radius: 10px; font-size: 13px; outline: none;
-  }
-  .btn-sec {
-    background: rgba(255,255,255,0.09); color: #fff; border: 1px solid var(--border);
-    padding: 7px 6px; border-radius: 10px; font-size: 11px; cursor: pointer; text-align: center;
-  }
-  .btn-sec:active { background: var(--neon); color: #090512; font-weight: 700; }
-  .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .sec-title { font-size: 11px; color: #d8b4fe; font-weight: 700; margin-top: 2px; }
-  .rh-item {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 6px 8px; background: rgba(255,255,255,0.06); border-radius: 8px; margin-bottom: 5px;
-  }
 </style>
 </head>
 <body>
 
+<svg class="bg-svg" viewBox="0 0 400 700" fill="none" stroke="#c084fc" stroke-width="1">
+  <circle cx="200" cy="180" r="145"/><circle cx="200" cy="180" r="115" stroke-dasharray="6 6"/>
+  <polygon points="200,35 325,252 75,252"/><polygon points="200,325 325,108 75,108"/>
+  <circle cx="200" cy="520" r="165"/><circle cx="200" cy="520" r="130" stroke-dasharray="4 8"/>
+</svg>
+
 <div class="top">
-  <div class="brand">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9d5ff" stroke-width="1.6"><path d="M12 12c-3-4-8-5-9-2s2 6 5 6c-2 1-3 4-1 5s4-2 5-5c1 3 3 6 5 5s1-4-1-5c3 0 6-3 5-6s-6-2-9 2z"/></svg>
-    Echidna OS <span class="clock" id="clk">10:36</span>
-  </div>
+  <div class="brand">🦋 Echidna OS <span class="clock" id="clk">10:36</span></div>
   <div class="top-btns">
-    <div class="pill purple" id="ohBtn" onclick="togOneHand()">🫴 Tek El</div>
+    <div class="pill purp" id="ohBtn" onclick="togOneHand()">🫴 Tek El</div>
     <div class="pill" id="shld" onclick="togShield()">🛡️ Kalkan: Aktif</div>
   </div>
 </div>
 
 <div class="left">
   <div class="hero">
-    <div class="avatar" id="avt" onclick="showM('mApi')">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1e1035" stroke-width="1.6"><path d="M12 12c-3-4-8-5-9-2s2 6 5 6c-2 1-3 4-1 5s4-2 5-5c1 3 3 6 5 5s1-4-1-5c3 0 6-3 5-6s-6-2-9 2z"/></svg>
-    </div>
+    <div class="avatar" id="avt" onclick="showM('mApi')">🦋</div>
     <div class="bubble" id="msg">Bilgi arayışın hiç bitmiyor... Benimle ne keşfetmek istersin?</div>
   </div>
   <div class="ask-row">
@@ -140,11 +89,11 @@
 </div>
 
 <div class="grid">
-  <div class="tile" onclick="showM('mTr')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M5 9l2-4 2 4M5.5 8h3M15 16h4M17 15v4M14 5h4v4M10 19H6v-4"/></svg><span class="lbl">İç Çeviri</span></div>
+  <div class="tile" onclick="showM('mTr')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M5 9l2-4 2 4M15 16h4M17 15v4"/></svg><span class="lbl">İç Çeviri</span></div>
   <div class="tile" onclick="showM('mSr')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.35-4.35M17 4v3M15.5 5.5h3"/></svg><span class="lbl">Temiz Arama</span></div>
-  <div class="tile" onclick="openRehber()"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M3 7h3M3 12h3M3 17h3"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16c.8-2 6.2-2 7 0"/></svg><span class="lbl">Rehberim</span></div>
+  <div class="tile" onclick="openRehber()"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16c.8-2 6.2-2 7 0"/></svg><span class="lbl">Rehberim</span></div>
   <div class="tile" onclick="showM('mMs')"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg><span class="lbl">Hızlı Mesaj</span></div>
-  <div class="tile" onclick="showM('mBg')"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2.5-1 2.5-2.3 0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5 0-1.2 1-2.2 2.2-2.2H18a3 3 0 0 0 3-3c0-4.2-4-7.5-9-7.5z"/></svg><span class="lbl">Arka Plan</span></div>
+  <div class="tile" onclick="showM('mBg')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><circle cx="12" cy="15" r="1"/></svg><span class="lbl">Arka Plan</span></div>
 
   <div class="tile" onclick="showM('mTl')"><svg viewBox="0 0 24 24"><path d="M5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5L14 12.5l4 1.5v3a2 2 0 0 1-2 2A14 14 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="lbl">Tuş Takımı</span></div>
   <div class="tile" onclick="openGunluk()"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="lbl">Cadı Günlüğü</span></div>
@@ -152,159 +101,7 @@
   <div class="tile" onclick="togFull()"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Tam Ekran</span></div>
   <div class="tile" onclick="togWake()"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.8c.5.4.8 1 .8 1.7V16h5.4v-.5c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3z"/></svg><span class="lbl" id="wkLbl">Ekran Açık</span></div>
 
-  <div class="tile" onclick="runAI('Echidna olarak bana ilginç ve şaşırtıcı bir bilgi ver.')"><svg viewBox="0 0 24 24"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4z"/><path d="M17 11h2a2 2 0 0 1 0 4h-2M3 19h15"/></svg><span class="lbl">Echidna Çayı</span></div>
+  <div class="tile" onclick="runAI('Echidna olarak bana ilginç bir bilgi ver.')"><svg viewBox="0 0 24 24"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4z"/><path d="M17 11h2a2 2 0 0 1 0 4h-2M3 19h15"/></svg><span class="lbl">Echidna Çayı</span></div>
   <div class="tile" onclick="runAI('Tek cümlelik keskin bir motivasyon sözü söyle.')"><svg viewBox="0 0 24 24"><path d="M19 5L9 15M6 12l6 6M4 20l3-3M14 5h5v5"/></svg><span class="lbl">Murasame</span></div>
   <div class="tile" onclick="runAI('Beatrice gibi sanırım diyerek kısa bir tavsiye ver.')"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8v6M9 11h6"/></svg><span class="lbl">Beatrice</span></div>
   <div class="tile" onclick="okuPano()"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h4"/></svg><span class="lbl">Pano Oku</span></div>
-  <div class="tile" onclick="sayac()"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M10 2h4M12 2v3M12 13l3-3"/></svg><span class="lbl">Odak Sayaç</span></div>
-
-  <div class="tile" onclick="sesli()"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><span class="lbl">Sesli Not</span></div>
-  <div class="tile" onclick="openApps()"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.5-1.5"/></svg><span class="lbl">Uygulamalar</span></div>
-  <div class="tile" onclick="document.body.classList.toggle('night')"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 1 0 9 9 9 9 0 1 1-9-9z"/></svg><span class="lbl">Gece Modu</span></div>
-  <div class="tile" onclick="showM('mApi')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg><span class="lbl">Sistem</span></div>
-  <div class="tile" onclick="location.reload()"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span class="lbl">Yenile</span></div>
-</div>
-<div id="modals"></div>
-
-<script>
-const modalsHTML = [
-  '<div class="modal" id="mApi"><div class="card"><h3><span>⚙️ API & Karakter</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3><input type="password" id="apiKey" placeholder="AIzaSy... API Anahtarını yapıştır"><label style="font-size:12px;">Echidna Avatar Resmi Seç:</label><input type="file" accept="image/*" onchange="yukleAvt(event)"><button class="btn-main" onclick="kaydetApi()">Kaydet</button></div></div>',
-  '<div class="modal" id="mTr"><div class="card"><h3><span>🌐 İç Çeviri</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3><textarea id="trIn" rows="3" placeholder="Çevrilecek metin..."></textarea><button class="btn-main" onclick="const v=document.getElementById(\'trIn\').value;hideM();runAI(\'Şunu Türkçeye veya İngilizceye çevir: \'+v)">Çevir</button></div></div>',
-  '<div class="modal" id="mSr"><div class="card"><h3><span>🔍 Temiz Arama</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3><input type="text" id="srIn" placeholder="Araştırılacak konu..."><button class="btn-main" onclick="const v=document.getElementById(\'srIn\').value;hideM();runAI(\'Şu konuyu kısa maddelerle özetle: \'+v)">Araştır</button></div></div>',
-  '<div class="modal" id="mMs"><div class="card"><h3><span>💬 Hızlı Mesaj</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3><input type="text" id="msIn" placeholder="Mesaj konusu..."><button class="btn-main" onclick="const v=document.getElementById(\'msIn\').value;hideM();runAI(\'Şu konuda kısa mesaj yaz: \'+v)">Yaz</button></div></div>',
-  '<div class="modal" id="mBg"><div class="card"><h3><span>🎨 Arka Plan</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3><input type="file" accept="image/*" onchange="yukleBg(event)"><button class="btn-sec" onclick="localStorage.removeItem(\'bg\');location.reload()">Sıfırla</button></div></div>',
-  '<div class="modal" id="mTl"><div class="card"><h3><span>📞 Tuş Takımı</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3><input type="tel" id="tlIn" placeholder="05XX..."><button class="btn-main" onclick="location.href=\'tel:\'+document.getElementById(\'tlIn\').value">Ara</button></div></div>',
-  '<div class="modal" id="mRh"><div class="card"><h3><span>📒 Rehberim</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3><div id="rhList" style="max-height:110px;overflow-y:auto;font-size:12px;"></div><input type="text" id="rhAd" placeholder="İsim"><input type="tel" id="rhNo" placeholder="Numara"><button class="btn-main" onclick="ekleRehber()">Kişi Ekle</button></div></div>',
-  '<div class="modal" id="mGn"><div class="card"><h3><span>📖 Cadı Günlüğü</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3><textarea id="gnIn" rows="4" placeholder="Notlarını buraya yaz..."></textarea><button class="btn-main" onclick="kaydetGunluk()">Kaydet</button></div></div>',
-  '<div class="modal" id="mHs"><div class="card"><h3><span>🧮 Hesapla</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3><input type="text" id="hsIn" placeholder="Örn: 125 * 4 + 10"><div id="hsOut" style="font-size:14px;font-weight:700;color:#4ade80;">Sonuç: -</div><button class="btn-main" onclick="hesapla()">Hesapla</button></div></div>',
-  '<div class="modal" id="mLn"><div class="card"><h3><span>🎮 Uygulamalar & Oyunlar</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3><div class="sec-title">📱 Popüler Uygulamalar</div><div class="quick-grid"><button class="btn-sec" onclick="acApp(\'com.whatsapp\')">WhatsApp</button><button class="btn-sec" onclick="acApp(\'com.google.android.youtube\')">YouTube</button><button class="btn-sec" onclick="acApp(\'com.instagram.android\')">Instagram</button><button class="btn-sec" onclick="acApp(\'ai.character.app\')">c.ai</button><button class="btn-sec" onclick="acApp(\'com.zhiliaoapp.musically\')">TikTok</button><button class="btn-sec" onclick="acApp(\'com.spotify.music\')">Spotify</button><button class="btn-sec" onclick="acApp(\'org.telegram.messenger\')">Telegram</button><button class="btn-sec" onclick="acApp(\'com.discord\')">Discord</button><button class="btn-sec" onclick="acApp(\'com.android.settings\')">Ayarlar</button></div><div class="sec-title">🕹️ Popüler Oyunlar</div><div class="quick-grid"><button class="btn-sec" onclick="acApp(\'com.tencent.ig\')">PUBG Mobile</button><button class="btn-sec" onclick="acApp(\'com.mojang.minecraftpe\')">Minecraft</button><button class="btn-sec" onclick="acApp(\'com.supercell.brawlstars\')">Brawl Stars</button><button class="btn-sec" onclick="acApp(\'com.roblox.client\')">Roblox</button><button class="btn-sec" onclick="acApp(\'com.mobile.legends\')">Mobile Legends</button><button class="btn-sec" onclick="acApp(\'jp.konami.pesam\')">eFootball</button><button class="btn-sec" onclick="acApp(\'com.dts.freefireth\')">Free Fire</button><button class="btn-sec" onclick="acApp(\'com.supercell.clashroyale\')">Clash Royale</button><button class="btn-sec" onclick="acApp(\'com.miHoYo.GenshinImpact\')">Genshin</button></div><div class="sec-title">⭐ Özel Eklediklerin</div><div id="appList" style="max-height:90px;overflow-y:auto;font-size:12px;"></div><input type="text" id="appAd" placeholder="Oyun/Uygulama Adı"><input type="text" id="appPkg" placeholder="Paket Adı veya Site"><button class="btn-main" onclick="ekleApp()">Listeye Ekle</button></div></div>'
-].join('');
-document.getElementById('modals').innerHTML = modalsHTML;
-
-const msgEl = document.getElementById('msg');
-const inpEl = document.getElementById('inp');
-let shieldOn = true;
-let wakeLock = null;
-
-setInterval(() => {
-  const d = new Date();
-  document.getElementById('clk').textContent =
-    String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-}, 1000);
-
-window.onload = () => {
-  const savedKey = localStorage.getItem('gemini_key');
-  if (savedKey) document.getElementById('apiKey').value = savedKey;
-  const savedBg = localStorage.getItem('bg');
-  if (savedBg) document.body.style.backgroundImage = "url(" + savedBg + ")";
-  const savedAvt = localStorage.getItem('avt');
-  if (savedAvt) document.getElementById('avt').innerHTML = '<img src="' + savedAvt + '">';
-};
-
-function showM(id) { document.getElementById(id).style.display = 'flex'; }
-function hideM() { document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); }
-
-function togOneHand() {
-  document.body.classList.toggle('onehand');
-  const active = document.body.classList.contains('onehand');
-  document.getElementById('ohBtn').textContent = active ? "🖐️ Tam Boy" : "🫴 Tek El";
-  msgEl.textContent = active ? "Tek el modu aktif: Tuşlar başparmağın için aşağı indirildi." : "Normal görünüme dönüldü.";
-}
-
-async function togWake() {
-  const lbl = document.getElementById('wkLbl');
-  try {
-    if (!wakeLock && 'wakeLock' in navigator) {
-      wakeLock = await navigator.wakeLock.request('screen');
-      lbl.textContent = "Açık: AKTİF";
-      lbl.style.color = "#4ade80";
-      msgEl.textContent = "💡 Ekran kilidi devre dışı: Telefon ekranı açık kalacak.";
-    } else if (wakeLock) {
-      await wakeLock.release();
-      wakeLock = null;
-      lbl.textContent = "Ekran Açık";
-      lbl.style.color = "#f3e8ff";
-      msgEl.textContent = "Ekran zaman aşımı normale döndü.";
-    } else {
-      msgEl.textContent = "Tarayıcın ekranı açık tutma özelliğini desteklemiyor.";
-    }
-  } catch { msgEl.textContent = "Ekran açık tutma izni alınamadı."; }
-}
-
-function kaydetApi() {
-  const k = document.getElementById('apiKey').value.trim();
-  if (k) {
-    localStorage.setItem('gemini_key', k);
-    msgEl.textContent = "API anahtarı mühürlendi! Artık bana her şeyi sorabilirsin.";
-  }
-  hideM();
-}
-
-function yukleAvt(e) {
-  const file = e.target.files.item(0);
-  if (!file) return;
-  const r = new FileReader();
-  r.onload = () => {
-    localStorage.setItem('avt', r.result);
-    document.getElementById('avt').innerHTML = '<img src="' + r.result + '">';
-  };
-  r.readAsDataURL(file);
-}
-
-function yukleBg(e) {
-  const file = e.target.files.item(0);
-  if (!file) return;
-  const r = new FileReader();
-  r.onload = () => {
-    localStorage.setItem('bg', r.result);
-    document.body.style.backgroundImage = "url(" + r.result + ")";
-    hideM();
-  };
-  r.readAsDataURL(file);
-}
-
-async function runAI(customPrompt) {
-  const prompt = customPrompt || inpEl.value.trim();
-  if (!prompt) return;
-  if (!customPrompt) inpEl.value = '';
-  const key = localStorage.getItem('gemini_key');
-  if (!key) {
-    msgEl.innerHTML = "Önce <b>Sistem (⚙️)</b> butonuna basıp Gemini API anahtarını girmelisin!";
-    showM('mApi');
-    return;
-  }
-  msgEl.textContent = "Düşünüyorum... 🦋";
-  try {
-    const dom = ['generativelanguage', 'googleapis', 'com'].join('.');
-    const path = ['v1beta', 'models', 'gemini-3.5-flash-lite:generateContent'].join('/');
-    const fullUrl = 'https://' + dom + '/' + path + '?key=' + key;
-    const res = await fetch(fullUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: "Sen Re:Zero evrenindeki Echidna tarzında zeki, hafif gizemli ve yardımsever bir Türkçe asistansın. Yanıtlarını kısa, net ve anlaşılır tut. İstek: " + prompt }] }]
-      })
-    });
-    const data = await res.json();
-    if (data.error) {
-      msgEl.textContent = "API Hatası: " + data.error.message;
-    } else {
-      const reply = data.candidates.at(0).content.parts.at(0).text || "Yanıt alınamadı.";
-      msgEl.textContent = reply;
-    }
-  } catch (err) {
-    msgEl.textContent = "Bağlantı hatası: " + err.message;
-  }
-}
-
-function getList(k) {
-  try {
-    const raw = localStorage.getItem(k);
-    return raw ? JSON.parse(raw) : new Array();
-  } catch { return new Array(); }
-}
-
-function openRehber() { renderRehber(); showM('mRh'); }
-function renderRehber() {
-  const list = getList('rehber');
-  
