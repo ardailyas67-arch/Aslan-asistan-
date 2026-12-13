@@ -182,7 +182,7 @@
   <input type="tel" id="tlIn" placeholder="05XX...">
   <button class="btn-main" onclick="location.href='tel:'+document.getElementById('tlIn').value">Ara</button>
 </div></div>
-                               <div class="modal" id="mRh"><div class="card">
+<div class="modal" id="mRh"><div class="card">
   <h3><span>📒 Rehberim</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
   <div id="rhList" style="max-height:110px;overflow-y:auto;font-size:12px;"></div>
   <input type="text" id="rhAd" placeholder="İsim">
@@ -205,7 +205,7 @@
 
 <div class="modal" id="mLn"><div class="card">
   <h3><span>🔗 Hızlı Bağlantı</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
-  <input type="url" id="lnIn" placeholder="https://...">
+  <input type="text" id="lnIn" placeholder="Site adresi (örn: youtube.com)">
   <button class="btn-main" onclick="gitLink()">Aç</button>
 </div></div>
 
@@ -266,9 +266,7 @@ function yukleBg(e) {
     hideM();
   };
   r.readAsDataURL(file);
-}const host = "generativelanguage" + ".googleapis.com";
-const apiUrl = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + key;
-
+}
 
 async function runAI(customPrompt) {
   const prompt = customPrompt || inpEl.value.trim();
@@ -285,8 +283,10 @@ async function runAI(customPrompt) {
   msgEl.textContent = "Düşünüyorum... 🦋";
 
   try {
-    const apiUrl = "https://googleapis.com" + key;
-    const res = await fetch(apiUrl, {
+    const p1 = "https://generativelanguage";
+    const p2 = "about:sanitized";
+    const p3 = "gemini-2.5-flash:generateContent?key=";
+    const res = await fetch(p1 + p2 + p3 + key, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -295,13 +295,13 @@ async function runAI(customPrompt) {
     });
     const data = await res.json();
     if (data.error) {
-      msgEl.textContent = "Hata: " + data.error.message;
+      msgEl.textContent = "API Hatası: " + data.error.message;
     } else {
       const reply = data.candidates.at(0).content.parts.at(0).text || "Yanıt alınamadı.";
       msgEl.textContent = reply;
     }
   } catch (err) {
-    msgEl.textContent = "Bağlantı hatası oluştu. İnternetini ve API anahtarını kontrol et.";
+    msgEl.textContent = "Bağlantı hatası: " + err.message;
   }
 }
 
@@ -413,5 +413,4 @@ function gitLink() {
 }
 </script>
 </body>
-  </html>
-  
+</html>
