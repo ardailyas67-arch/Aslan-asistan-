@@ -93,7 +93,7 @@
 
   .modal-overlay {
     display: none; position: fixed; inset: 0;
-    background: rgba(5, 2, 12, 0.88); z-index: 100;
+    background: rgba(5, 2, 12, 0.9); z-index: 100;
     align-items: center; justify-content: center; padding: 16px;
   }
   .modal-box {
@@ -121,7 +121,7 @@
   <div class="os-brand">
     <span>🦋</span>
     <span>Aslan OS</span>
-    <span class="os-clock" id="clockText">12:48</span>
+    <span class="os-clock" id="clockText">12:51</span>
   </div>
   <div class="shield-pill" id="shieldBadge" onclick="toggleShield()">
     <span>🛡️</span>
@@ -131,9 +131,9 @@
 
 <div class="left-pane">
   <div class="hero-bubble-area">
-    <div class="avatar-ring" id="avatarBtn" onclick="openApiModal()">🦋</div>
+    <div class="avatar-ring" id="avatarBtn" onclick="openBox('apiBox')">🦋</div>
     <div class="speech-bubble" id="speechBubble">
-      Bilgi arayışın hiç bitmiyor... Sol üstteki kelebeğe (🦋) dokunup API anahtarını gir, hemen konuşalım!
+      Bilgi arayışın hiç bitmiyor... En alttaki <b>Sistem</b> butonuna veya sol üstteki kelebeğe (🦋) dokunup API anahtarını gir!
     </div>
   </div>
   <div class="quick-ask-row">
@@ -142,95 +142,53 @@
   </div>
 </div>
 
-<div class="grid-5x4" id="gridContainer"></div>
+<!-- 5x4 Sabit 20 Buton Izgarası -->
+<div class="grid-5x4">
+  <div class="app-tile" onclick="openBox('transBox')"><span class="tile-ico">🌐</span><span class="lbl">İç Çeviri</span></div>
+  <div class="app-tile" onclick="openBox('searchBox')"><span class="tile-ico">🔍</span><span class="lbl">Temiz Arama</span></div>
+  <div class="app-tile" onclick="openContacts()"><span class="tile-ico">📒</span><span class="lbl">Rehberim</span></div>
+  <div class="app-tile" onclick="openBox('msgBox')"><span class="tile-ico">💬</span><span class="lbl">Hızlı Mesaj</span></div>
+  <div class="app-tile" onclick="openBox('bgBox')"><span class="tile-ico">🎨</span><span class="lbl">Arka Plan</span></div>
 
-<div class="modal-overlay" id="toolModal">
+  <div class="app-tile" onclick="openBox('dialBox')"><span class="tile-ico">📞</span><span class="lbl">Tuş Takımı</span></div>
+  <div class="app-tile" onclick="openDiary()"><span class="tile-ico">📖</span><span class="lbl">Cadı Günlüğü</span></div>
+  <div class="app-tile" onclick="openBox('calcBox')"><span class="tile-ico">🧮</span><span class="lbl">Hesapla</span></div>
+  <div class="app-tile" onclick="toggleFull()"><span class="tile-ico">⛶</span><span class="lbl">Tam Ekran</span></div>
+  <div class="app-tile" onclick="toggleShield()"><span class="tile-ico">🛡️</span><span class="lbl">Reklam Kalkan</span></div>
+
+  <div class="app-tile" onclick="askGemini('Echidna olarak bana çay partinde ilginç bir bilgi ver.')"><span class="tile-ico">☕</span><span class="lbl">Echidna Çayı</span></div>
+  <div class="app-tile" onclick="askGemini('Tek cümlelik keskin bir motivasyon sözü söyle.')"><span class="tile-ico">🗡️</span><span class="lbl">Murasame</span></div>
+  <div class="app-tile" onclick="askGemini('Beatrice gibi sanırım diyerek kısa bir tavsiye ver.')"><span class="tile-ico">📚</span><span class="lbl">Beatrice</span></div>
+  <div class="app-tile" onclick="readClip()"><span class="tile-ico">📋</span><span class="lbl">Pano Oku</span></div>
+  <div class="app-tile" onclick="startTimer()"><span class="tile-ico">⏱️</span><span class="lbl">Odak Sayaç</span></div>
+
+  <div class="app-tile" onclick="startVoice()"><span class="tile-ico">🎙️</span><span class="lbl">Sesli Not</span></div>
+  <div class="app-tile" onclick="openBox('linkBox')"><span class="tile-ico">🔗</span><span class="lbl">Bağlantı</span></div>
+  <div class="app-tile" onclick="toggleNight()"><span class="tile-ico">🌙</span><span class="lbl">Gece Modu</span></div>
+  <div class="app-tile" onclick="openBox('apiBox')"><span class="tile-ico">⚙️</span><span class="lbl">Sistem</span></div>
+  <div class="app-tile" onclick="location.reload()"><span class="tile-ico">🔄</span><span class="lbl">Yenile</span></div>
+</div>
+
+<!-- API ve Sistem Modalı -->
+<div class="modal-overlay" id="apiBox">
   <div class="modal-box">
-    <h3><span id="modalTitle">Araç</span><span style="cursor:pointer" onclick="closeModal()">✖</span></h3>
-    <div id="modalBody" style="display:flex; flex-direction:column; gap:8px;"></div>
+    <h3><span>⚙️ Sistem & API Anahtarı</span><span style="cursor:pointer" onclick="closeBoxes()">✖</span></h3>
+    <label style="font-size:12px;color:#c4b5fd;">Gemini API Anahtarını Yapıştır:</label>
+    <input type="password" id="apiField" placeholder="AIzaSy... anahtarını yapıştır">
+    <label style="font-size:12px;color:#c4b5fd;">Karakter Avatarı Seç (Galeri):</label>
+    <input type="file" accept="image/*" onchange="setAvatar(event)">
+    <div class="modal-actions">
+      <button class="btn-sec" onclick="closeBoxes()">İptal</button>
+      <button class="ask-btn" style="padding:8px 14px;" onclick="saveApi()">Kaydet</button>
+    </div>
   </div>
 </div>
 
-<script>
-  function updateClock() {
-    const now = new Date();
-    document.getElementById('clockText').innerText =
-      String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-  }
-  setInterval(updateClock, 1000);
-  updateClock();
-
-  const savedBg = localStorage.getItem('aslan_bg');
-  if (savedBg) document.body.style.backgroundImage = 'url(' + savedBg + ')';
-  const savedAvatar = localStorage.getItem('aslan_avatar');
-  if (savedAvatar) document.getElementById('avatarBtn').innerHTML = '<img src="' + savedAvatar + '">';
-
-  function speak(text) {
-    document.getElementById('speechBubble').innerText = text;
-  }
-
-  let shieldActive = true;
-  function toggleShield() {
-    shieldActive = !shieldActive;
-    document.getElementById('shieldText').innerText = shieldActive ? 'Reklam Kalkanı: Aktif' : 'Reklam Kalkanı: Kapalı';
-    document.getElementById('shieldBadge').style.color = shieldActive ? '#4ade80' : '#f87171';
-    speak(shieldActive ? '🛡️ Reklam Kalkanı aktif.' : '⚠️ Reklam Kalkanı kapatıldı.');
-  }
-
-  async function askGemini(customPrompt) {
-    const input = document.getElementById('mainInput');
-    const query = customPrompt || input.value.trim();
-    if (!query) return;
-
-    const apiKey = localStorage.getItem('gemini_api_key');
-    if (!apiKey) {
-      speak('⚠️ Önce soldaki kelebeğe (🦋) veya "Sistem" butonuna dokunup API anahtarını yapıştırmalısın.');
-      openApiModal();
-      return;
-    }
-
-    if (!customPrompt) input.value = '';
-    speak('🦋 Bilgi arşivlerimi tarıyorum, bekle...');
-
-    const systemPrompt = "Sen Re:Zero evrenindeki Echidna tarzında konuşan bilge Aslan Asistan'sın. Kısa ve net Türkçe cevap ver.\n\nSoru: " + query;
-    const host = "https://googleapis.com";
-    const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
-    const fullUrl = "https://" + host + path + encodeURIComponent(apiKey);
-
-    try {
-      const res = await fetch(fullUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: systemPrompt }] }] })
-      });
-      const data = await res.json();
-      if (data.error) {
-        speak('❌ API Hatası: ' + data.error.message);
-      } else {
-        const cand = data.candidates && data.candidates[0];
-        const part = cand && cand.content && cand.content.parts && cand.content.parts[0];
-        speak(part ? part.text : 'Cevap alınamadı.');
-      }
-    } catch (e) {
-      speak('❌ Bağlantı hatası! Sayfayı content:// yerine GitHub Pages linkinden açtığından emin ol.');
-    }
-  }
-
-  function openModal(title, html) {
-    document.getElementById('modalTitle').innerText = title;
-    document.getElementById('modalBody').innerHTML = html;
-    document.getElementById('toolModal').style.display = 'flex';
-  }
-  function closeModal() { document.getElementById('toolModal').style.display = 'none'; }
-
-  function openApiModal() {
-    const k = localStorage.getItem('gemini_api_key') || '';
-    openModal('⚙️ Sistem & API Anahtarı',
-      '<label style="font-size:12px;color:#c4b5fd;">Gemini API Anahtarını Yapıştır:</label>' +
-      '<input type="password" id="apiField" value="' + k + '" placeholder="AIzaSy...">' +
-      '<label style="font-size:12px;color:#c4b5fd;">Karakter Avatarı Seç (Galeri):</label>' +
-      '<input type="file" accept="image/*" onchange="setAvatar(event)">' +
-      '<div class="modal-actions">' +
-      '<button class="btn-sec" onclick="closeModal()">İptal</button>' +
-      '<button class="ask-btn" style="padding:8px 14px;" onclick="saveApi()">Kaydet</button>' +
-      '</div>'
+<!-- Çeviri Modalı -->
+<div class="modal-overlay" id="transBox">
+  <div class="modal-box">
+    <h3><span>🌐 İç Çeviri</span><span style="cursor:pointer" onclick="closeBoxes()">✖</span></h3>
+    <textarea id="transTxt" rows="3" placeholder="Çevrilecek metni yaz..."></textarea>
+    <button class="ask-btn" style="padding:9px;" onclick="const t=document.getElementById('transTxt').value; closeBoxes(); askGemini('Şu metni Türkçeye veya İngilizceye çevir: '+t)">Çevir</button>
+  </div>
+</div>
