@@ -3,120 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>YAD-MC Asistan</title>
+    <title>Aslan Anime Asistan</title>
     <style>
+        :root {
+            --bg-grad: linear-gradient(135deg, #130924, #261242, #0f172a);
+            --accent: #c084fc;
+            --accent-glow: rgba(192, 132, 252, 0.45);
+            --panel-bg: rgba(24, 15, 45, 0.88);
+            --btn-bg: rgba(46, 26, 82, 0.75);
+            --text-main: #f8fafc;
+        }
+        body.theme-cyan {
+            --bg-grad: linear-gradient(135deg, #061826, #0e324d, #090d16);
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.45);
+            --panel-bg: rgba(12, 32, 54, 0.88);
+            --btn-bg: rgba(22, 55, 89, 0.75);
+        }
+        body.theme-sakura {
+            --bg-grad: linear-gradient(135deg, #2b091c, #4a1230, #1a0714);
+            --accent: #f472b6;
+            --accent-glow: rgba(244, 114, 182, 0.45);
+            --panel-bg: rgba(45, 14, 32, 0.88);
+            --btn-bg: rgba(77, 24, 54, 0.75);
+        }
+        body.theme-crimson {
+            --bg-grad: linear-gradient(135deg, #24070c, #420d17, #120508);
+            --accent: #fb7185;
+            --accent-glow: rgba(251, 113, 133, 0.45);
+            --panel-bg: rgba(40, 12, 18, 0.88);
+            --btn-bg: rgba(70, 20, 30, 0.75);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
             user-select: none;
         }
         body {
-            background: linear-gradient(135deg, #0f172a, #1e293b);
-            color: #f8fafc;
-            height: 100vh;
-            overflow: hidden;
+            background: var(--bg-grad);
+            color: var(--text-main);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: 15px;
+            padding: 10px;
+            transition: background 0.4s ease;
         }
-        /* Üst Düşünce Balonu / Bildirim Alanı */
+        /* Üst Düşünce Balonu */
         .bubble-container {
             width: 100%;
-            max-width: 420px;
-            background: rgba(30, 41, 59, 0.95);
-            border: 1px solid #38bdf8;
-            border-radius: 20px;
-            padding: 15px;
-            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
-            position: relative;
-            margin-top: 10px;
+            max-width: 440px;
+            background: var(--panel-bg);
+            border: 1.5px solid var(--accent);
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: 0 0 20px var(--accent-glow);
+            backdrop-filter: blur(8px);
         }
         .bubble-header {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
-            font-size: 14px;
-            color: #38bdf8;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: var(--accent);
             font-weight: bold;
+            letter-spacing: 0.5px;
         }
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            background: #22c55e;
+        .avatar-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .anime-icon {
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
-            box-shadow: 0 0 8px #22c55e;
+            background: var(--accent);
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            box-shadow: 0 0 10px var(--accent);
         }
         #assistant-text {
-            font-size: 15px;
+            font-size: 14px;
             line-height: 1.4;
-            min-height: 45px;
-            color: #e2e8f0;
+            min-height: 44px;
+            max-height: 110px;
+            overflow-y: auto;
+            color: #f1f5f9;
+            padding: 4px 0;
+            user-select: text;
         }
-        /* Komut Giriş Kutusu */
+        /* Komut / Çeviri / Mesaj Girişi */
         .input-group {
             display: flex;
-            gap: 8px;
-            margin-top: 12px;
+            gap: 6px;
+            margin-top: 8px;
         }
         input {
             flex: 1;
-            background: #0f172a;
-            border: 1px solid #475569;
+            background: rgba(10, 10, 20, 0.7);
+            border: 1px solid var(--accent);
             color: white;
-            padding: 10px 12px;
-            border-radius: 12px;
-            font-size: 14px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 13px;
             outline: none;
         }
-        input:focus {
-            border-color: #38bdf8;
-        }
         button.send-btn {
-            background: #38bdf8;
+            background: var(--accent);
             color: #0f172a;
             border: none;
-            padding: 0 16px;
-            border-radius: 12px;
+            padding: 0 14px;
+            border-radius: 10px;
             font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+        /* Rehber / Çeviri Açılır Paneli */
+        .drawer {
+            display: none;
+            width: 100%;
+            max-width: 440px;
+            background: var(--panel-bg);
+            border: 1px solid var(--accent);
+            border-radius: 14px;
+            padding: 10px;
+            margin: 8px 0;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+        .drawer.active {
+            display: block;
+        }
+        .contact-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 13px;
+        }
+        .mini-actions button {
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 4px;
             cursor: pointer;
         }
         /* 5x4 Kontrol Paneli (20 Buton) */
         .grid-panel {
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             grid-template-rows: repeat(5, 1fr);
-            gap: 10px;
-            margin-bottom: 15px;
+            gap: 8px;
+            margin-top: 8px;
         }
         .grid-btn {
-            background: rgba(51, 65, 85, 0.85);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            border-radius: 14px;
-            padding: 12px 5px;
-            color: #f1f5f9;
-            font-size: 12px;
+            background: var(--btn-bg);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 8px 4px;
+            color: #f8fafc;
+            font-size: 11px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 3px;
             cursor: pointer;
-            transition: transform 0.1s, background 0.2s;
+            transition: all 0.15s ease;
         }
         .grid-btn:active {
-            transform: scale(0.94);
-            background: #38bdf8;
+            transform: scale(0.93);
+            background: var(--accent);
             color: #0f172a;
+            box-shadow: 0 0 12px var(--accent);
         }
         .grid-btn span.icon {
-            font-size: 20px;
+            font-size: 18px;
         }
     </style>
 </head>
@@ -125,22 +204,78 @@
     <!-- Üst Düşünce Balonu -->
     <div class="bubble-container">
         <div class="bubble-header">
-            <div class="status-dot"></div>
-            <span>YAD-MC ASİSTAN</span>
+            <div class="avatar-badge">
+                <div class="anime-icon">✦</div>
+                <span>ASLAN ANİME ASİSTAN</span>
+            </div>
+            <span id="theme-name" style="font-size:11px; opacity:0.85;">Kutup Moru</span>
         </div>
-        <div id="assistant-text">Merhaba! Ben hazırım. Aşağıdaki 5x4 panelden bir komut seçebilir veya bana yazabilirsin.</div>
+        <div id="assistant-text">✦ Sistem çevrimiçi! Çeviri yapmak, rehbere kişi eklemek, hızlı mesaj atmak veya temayı değiştirmek için aşağıdaki 5x4 paneli kullanabilirsin.</div>
         
         <div class="input-group">
-            <input type="text" id="user-input" placeholder="Bir komut veya not yaz..." onkeypress="if(event.key==='Enter') sendMessage()">
-            <button class="send-btn" onclick="sendMessage()">Gönder</button>
+            <input type="text" id="user-input" placeholder="Mesaj, çeviri metni veya komut yaz..." onkeypress="if(event.key==='Enter') handleInput()">
+            <button class="send-btn" onclick="handleInput()">Gönder</button>
         </div>
     </div>
+
+    <!-- Açılır Rehber & Çeviri Kutusu -->
+    <div class="drawer" id="drawer"></div>
 
     <!-- 5x4 Kısayol Izgarası (20 Buton) -->
     <div class="grid-panel" id="grid-panel"></div>
 
     <script>
         const assistantText = document.getElementById('assistant-text');
+        const gridPanel = document.getElementById('grid-panel');
+        const drawer = document.getElementById('drawer');
+        const userInput = document.getElementById('user-input');
+
+        let mode = 'chat'; // 'chat', 'translate_en', 'translate_jp', 'quick_msg'
+        let contacts = JSON.parse(localStorage.getItem('aslan_contacts') || '[]');
+
+        // 4 Anime Teması
+        const themes = [
+            { class: '', name: 'Kutup Moru' },
+            { class: 'theme-cyan', name: 'Siber Mavi' },
+            { class: 'theme-sakura', name: 'Sakura Pembe' },
+            { class: 'theme-crimson', name: 'Kızıl Gece' }
+        ];
+        let themeIndex = 0;
+
+        function cycleTheme() {
+            themeIndex = (themeIndex + 1) % themes.length;
+            document.body.className = themes[themeIndex].class;
+            document.getElementById('theme-name').innerText = themes[themeIndex].name;
+            return `✦ Tema değiştirildi: ${themes[themeIndex].name} aktif!`;
+        }
+
+        // Rehber Göster / Kapat
+        function toggleContacts() {
+            if (drawer.classList.contains('active') && drawer.dataset.type === 'contacts') {
+                drawer.classList.remove('active');
+                return 'Rehber kapatıldı.';
+            }
+            drawer.dataset.type = 'contacts';
+            drawer.classList.add('active');
+            renderContacts();
+            return '✦ Telefon rehberin açıldı. Kişi ekleyebilir, arayabilir veya mesaj gönderebilirsin.';
+        }
+
+        function renderContacts() {
+            let html = `<div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <strong style="color:var(--accent); font-size:13px;">📒 Kişisel Rehberim</strong>
+                <button onclick="addContact()" style="background:var(--accent); color:#000; border:none; border-radius:6px; padding:3px 8px; font-weight:bold; font-size:11px;">+ Kişi Ekle</button>
+            </div>`;
+            if (contacts.length === 0) {
+                html += `<div style="font-size:12px; opacity:0.7;">Henüz kayıtlı kişi yok. "+ Kişi Ekle" butonuna bas.</div>`;
+            } else {
+                contacts.forEach((c, i) => {
+                    html += `<div class="contact-item">
+                        <div><strong>${c.name}</strong><br><span style="font-size:11px; opacity:0.8;">${c.phone}</span></div>
+                        <div class="mini-actions">
+                            <button onclick="window.location.href='tel:${c.phone}'">Ara</button>
+                            <button onclick="sendQuickWhatsApp('${c.phone}', '${c.name}')">WP</button>
+ = document.getElementById('assistant-text');
         const gridPanel = document.getElementById('grid-panel');
 
         // 5x4 = 20 Adet Özelleştirilebilir Buton
