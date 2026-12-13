@@ -472,14 +472,15 @@ function ekleApp() {
   document.getElementById('appPkg').value = '';
   renderApps();
 }
-function silApp(i) {
-  const list = getList('apps');
-  list.splice(i, 1);
-  localStorage.setItem('apps', JSON.stringify(list));
-  renderApps();
-}
 function acApp(pkg) {
   if (pkg.includes('.') && !pkg.includes('/') && !pkg.startsWith('http')) {
     location.href = 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + pkg + ';end';
   } else {
+}
+</script>
+</body>
+</html>
+
+
+
       
