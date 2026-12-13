@@ -1,24 +1,231 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Aslan Anime Asistan</title>
-    <style>
-        :root {
-            --bg-grad: linear-gradient(135deg, #130924, #261242, #0f172a);
-            --accent: #c084fc;
-            --accent-glow: rgba(192, 132, 252, 0.45);
-            --panel-bg: rgba(24, 15, 45, 0.88);
-            --btn-bg: rgba(46, 26, 82, 0.75);
-            --text-main: #f8fafc;
-        }
-        body.theme-cyan {
-            --bg-grad: linear-gradient(135deg, #061826, #0e324d, #090d16);
-            --accent: #38bdf8;
-            --accent-glow: rgba(56, 189, 248, 0.45);
-            --panel-bg: rgba(12, 32, 54, 0.88);
-            --btn-bg: rgba(22, 55, 89, 0.75);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aslan Anime Asistan</title>
+<style>
+  :root {
+    --bg-color: #120822;
+    --bg-image: url('rezero.jpg');
+    --card: rgba(20, 12, 38, 0.78);
+    --accent: #a855f7;
+    --glow: rgba(168, 85, 247, 0.5);
+    --text: #f3e8ff;
+  }
+  body {
+    margin: 0;
+    padding: 15px;
+    background-color: var(--bg-color);
+    background-image: linear-gradient(rgba(10, 5, 20, 0.55), rgba(10, 5, 20, 0.75)), var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    transition: background-image 0.4s ease;
+  }
+  .panel {
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid var(--accent);
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 0 18px var(--glow);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #d8b4fe;
+  }
+  .kontor-badge {
+    background: rgba(168, 85, 247, 0.3);
+    border: 1px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #fff;
+  }
+  .chat-box {
+    min-height: 80px;
+    max-height: 180px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    padding-right: 5px;
+  }
+  .input-row {
+    display: flex;
+    gap: 8px;
+  }
+  input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: white;
+    outline: none;
+  }
+  button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button:active { transform: scale(0.95); }
+  .grid-5x4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .grid-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    border-radius: 12px;
+    padding: 12px 4px;
+    font-size: 11px;
+    text-align: center;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <div class="header">
+    <span>✦ ASLAN ANİME ASİSTAN</span>
+    <span class="kontor-badge" id="kontorGosterge">⚡ 50 Kontör</span>
+  </div>
+  <div class="chat-box" id="chat">
+    ✦ Sistem çevrimiçi! Arka planı değiştirmek için panelden <b>Re:Zero</b>, <b>Akame</b> veya <b>Resim Linki</b> butonlarını kullanabilirsin.
+  </div>
+  <div class="input-row">
+    <input type="text" id="mesajInput" placeholder="Mesaj, çeviri metni veya komut yaz..." onkeypress="if(event.key==='Enter') gonder()">
+    <button onclick="gonder()">Gönder</button>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="grid-5x4" id="panelGrid"></div>
+</div>
+
+<script>
+  const chat = document.getElementById('chat');
+  const input = document.getElementById('mesajInput');
+  const kontorGosterge = document.getElementById('kontorGosterge');
+  
+  let rehber = JSON.parse(localStorage.getItem('aslanRehber')) || [];
+  let kontor = localStorage.getItem('aslanKontor') !== null ? parseInt(localStorage.getItem('aslanKontor')) : 50;
+
+  // Kayıtlı arka planı yükle
+  const kayitliBg = localStorage.getItem('aslanBg');
+  if (kayitliBg) {
+    document.documentElement.style.setProperty('--bg-image', `url('${kayitliBg}')`);
+  }
+
+  function arkaPlanDegis(dosyaVeyaLink, accent, ad) {
+    document.documentElement.style.setProperty('--bg-image', `url('${dosyaVeyaLink}')`);
+    document.documentElement.style.setProperty('--accent', accent);
+    localStorage.setItem('aslanBg', dosyaVeyaLink);
+    yaz(`🖼️ Arka plan <b>${ad}</b> olarak ayarlandı!`);
+  }
+
+  function kontorGuncelle() {
+    kontorGosterge.innerText = `⚡ ${kontor} Kontör`;
+    localStorage.setItem('aslanKontor', kontor);
+  }
+
+  function kontorHarca(miktar = 1) {
+    if (kontor < miktar) {
+      yaz('⚠️ <b>Yetersiz Kontör!</b> İşlem yapmak için "Kontör Yükle" butonuna bas.');
+      return false;
+    }
+    kontor -= miktar;
+    kontorGuncelle();
+    return true;
+  }
+
+  function yaz(metin) {
+    chat.innerHTML += `<div style="margin-top:8px; border-top:1px solid rgba(255,255,255,0.12); padding-top:6px;">${metin}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function gonder() {
+    const val = input.value.trim();
+    if (!val) return;
+    if (!kontorHarca(1)) return;
+
+    yaz(`<b>Sen:</b> ${val}`);
+    input.value = '';
+    setTimeout(() => {
+      if (val.toLowerCase().includes('merhaba') || val.toLowerCase().includes('selam')) {
+        yaz('<b>Asistan:</b> Selam! Senin için ne yapabilirim?');
+      } else {
+        yaz(`<b>Asistan:</b> "${val}" işlendi. (Kalan: ${kontor} kontör)`);
+      }
+    }, 300);
+  }
+
+  const butonlar = [
+    { icon: '🔋', ad: 'Kontör Yükle', fn: () => { const ekle = parseInt(prompt('Kaç kontör yüklensin?', '50')); if(!isNaN(ekle) && ekle > 0) { kontor += ekle; kontorGuncelle(); yaz(`✅ Hesabına <b>+${ekle} kontör</b> tanımlandı!`); } } },
+    { icon: '💳', ad: 'Bakiye Sorgu', fn: () => yaz(`⚡ Mevcut bakiyen: <b>${kontor} Kontör</b>`) },
+    { icon: '🌐', ad: 'TR > EN', fn: () => { if(!input.value) return yaz('⚠️ Metin yaz.'); if(kontorHarca(1)) window.open(`https://google.com{encodeURIComponent(input.value)}`); } },
+    { icon: '🇹🇷', ad: 'EN > TR', fn: () => { if(!input.value) return yaz('⚠️ Metin yaz.'); if(kontorHarca(1)) window.open(`https://google.com{encodeURIComponent(input.value)}`); } },
+    
+    { icon: '➕', ad: 'Kişi Ekle', fn: () => { const ad = prompt('Kişi Adı:'); const no = prompt('Telefon (905xx...):'); if(ad && no){ rehber.push({ad, no}); localStorage.setItem('aslanRehber', JSON.stringify(rehber)); yaz(`✅ <b>${ad}</b> rehbere eklendi.`); } } },
+    { icon: '📒', ad: 'Rehberim', fn: () => { if(rehber.length===0) return yaz('Rehber boş.'); yaz('<b>Rehber:</b><br>' + rehber.map(k => `• ${k.ad}: ${k.no}`).join('<br>')); } },
+    { icon: '💬', ad: 'WP Mesaj', fn: () => { const no = prompt('Numara (905xx...):'); if(no && kontorHarca(2)) window.open(`https://wa.me{no}?text=${encodeURIComponent(input.value)}`); } },
+    { icon: '📞', ad: 'Hızlı Ara', fn: () => { const no = prompt('Aranacak Numara:'); if(no && kontorHarca(2)) window.location.href = `tel:${no}`; } },
+
+    { icon: '⚡', ad: 'Selam At', fn: () => { input.value = 'Selam, müsait misin?'; yaz('✦ Hazır mesaj kutuya eklendi.'); } },
+    { icon: '📍', ad: 'Konumum', fn: () => { input.value = 'Şu an yoldayım, birazdan oradayım.'; yaz('✦ Hazır mesaj kutuya eklendi.'); } },
+    { icon: '💼', ad: 'Meşgulüm', fn: () => { input.value = 'Şu an meşgulüm, daha sonra dönüş yapacağım.'; yaz('✦ Hazır mesaj kutuya eklendi.'); } },
+    { icon: '📋', ad: 'Kopyala', fn: () => { navigator.clipboard.writeText(input.value); yaz('📋 Kutu içeriği kopyalandı!'); } },
+
+    { icon: '💙', ad: 'Re:Zero', fn: () => arkaPlanDegis('rezero.jpg', '#a855f7', 'Re:Zero') },
+    { icon: '🗡️', ad: 'Akame ga Kill', fn: () => arkaPlanDegis('akame.jpg', '#ef4444', 'Akame ga Kill!') },
+    { icon: '🔗', ad: 'Resim Linki', fn: () => { const link = prompt('Anime görsel URL adresini yapıştır:'); if(link) arkaPlanDegis(link, '#ec4899', 'Özel Anime Görseli'); } },
+    { icon: '🌌', ad: 'Sade Mor', fn: () => { document.documentElement.style.setProperty('--bg-image', 'none'); localStorage.removeItem('aslanBg'); yaz('🌌 Arka plan sade moda alındı.'); } },
+
+    { icon: '🕒', ad: 'Saat/Tarih', fn: () => yaz('🕒 ' + new Date().toLocaleString('tr-TR')) },
+    { icon: '🔍', ad: 'Google Ara', fn: () => { if(input.value && kontorHarca(1)) window.open(`https://google.com{encodeURIComponent(input.value)}`); } },
+    { icon: '📝', ad: 'Not Kaydet', fn: () => { if(input.value){ localStorage.setItem('hizliNot', input.value); yaz('📝 Not hafızaya alındı.'); } } },
+    { icon: '🧹', ad: 'Temizle', fn: () => { chat.innerHTML = '✦ Ekran temizlendi.'; } }
+  ];
+
+  const grid = document.getElementById('panelGrid');
+  butonlar.forEach(b => {
+    const btn = document.createElement('div');
+    btn.className = 'grid-btn';
+    btn.innerHTML = `<span style="font-size:18px;">${b.icon}</span><span>${b.ad}</span>`;
+    btn.onclick = b.fn;
+    grid.appendChild(btn);
+  });
+
+  kontorGuncelle();
+</script>
+</body>
+</html>
+, 89, 0.75);
         }
         body.theme-sakura {
             --bg-grad: linear-gradient(135deg, #2b091c, #4a1230, #1a0714);
