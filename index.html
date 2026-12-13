@@ -204,10 +204,13 @@
 </div></div>
 
 <div class="modal" id="mLn"><div class="card">
-  <h3><span>🔗 Hızlı Bağlantı</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
-  <input type="text" id="lnIn" placeholder="Site adresi (örn: youtube.com)">
-  <button class="btn-main" onclick="gitLink()">Aç</button>
+  <h3><span>🎮 Oyun & Uygulama</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <div id="appList" style="max-height:130px;overflow-y:auto;font-size:12px;"></div>
+  <input type="text" id="appAd" placeholder="Oyun/Site Adı (örn: PUBG)">
+  <input type="text" id="appPkg" placeholder="Paket Adı veya Site (örn: com.tencent.ig)">
+  <button class="btn-main" onclick="ekleApp()">Ekle</button>
 </div></div>
+
 
 <script>
 const msgEl = document.getElementById('msg');
