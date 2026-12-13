@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>YAD-MC Asistan</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            user-select: none;
+        }
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #f8fafc;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+        }
+        /* Üst Düşünce Balonu / Bildirim Alanı */
+        .bubble-container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px solid #38bdf8;
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
+            position: relative;
+            margin-top: 10px;
+        }
+        .bubble-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #38bdf8;
+            font-weight: bold;
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+        }
+        #assistant-text {
+            font-size: 15px;
+            line-height: 1.4;
+            min-height: 45px;
+            color: #e2e8f0;
+        }
+        /* Komut Giriş Kutusu */
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        input {
+            flex: 1;
+            background: #0f172a;
+            border: 1px solid #475569;
+            color: white;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #38bdf8;
+        }
+        button.send-btn {
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 0 16px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* 5x4 Kontrol Paneli (20 Buton) */
+        .grid-panel {
+            width: 100%;
+            max-width: 420px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .grid-btn {
+            background: rgba(51, 65, 85, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 14px;
+            padding: 12px 5px;
+            color: #f1f5f9;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+        }
+        .grid-btn:active {
+            transform: scale(0.94);
+            background: #38bdf8;
+            color: #0f172a;
+        }
+        .grid-btn span.icon {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Düşünce Balonu -->
+    <div class="bubble-container">
+        <div class="bubble-header">
+            <div class="status-dot"></div>
+            <span>YAD-MC ASİSTAN</span>
+        </div>
+        <div id="assistant-text">Merhaba! Ben hazırım. Aşağıdaki 5x4 panelden bir komut seçebilir veya bana yazabilirsin.</div>
+        
+        <div class="input-group">
+            <input type="text" id="user-input" placeholder="Bir komut veya not yaz..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button class="send-btn" onclick="sendMessage()">Gönder</button>
+        </div>
+    </div>
+
+    <!-- 5x4 Kısayol Izgarası (20 Buton) -->
+    <div class="grid-panel" id="grid-panel"></div>
+
+    <script>
+        const assistantText = document.getElementById('assistant-text');
+        const gridPanel = document.getElementById('grid-panel');
+
+        // 5x4 = 20 Adet Özelleştirilebilir Buton
+        const buttons = [
+            { icon: '🕒', label: 'Saat', action: () => `Şu an saat: ${new Date().toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'})}` },
+            { icon: '📅', label: 'Tarih', action: () => `Bugünün tarihi: ${new Date().toLocaleDateString('tr-TR')}` },
+            { icon: '🎲', label: 'Zar At', action: () => `Zar atıldı: 🎲 ${Math.floor(Math.random() * 6) + 1} geldi!` },
+            { icon: '🪙', label: 'Yazı Tura', action: () => `Para havada... Sonuç: ${Math.random() < 0.5 ? 'YAZI' : 'TURA'}!` },
+            { icon: '💡', label: 'Fikir Ver', action: () => 'Bugün küçük bir yürüyüş yapıp yeni proje fikirleri düşünebilirsin.' },
+            { icon: '🔋', label: 'Durum', action: () => 'Sistemler aktif, bellek temiz ve asistan sorunsuz çalışıyor.' },
+            { icon: '📝', label: 'Hızlı Not', action: () => { const n = prompt('Notunu yaz:'); return n ? `Not kaydedildi: "${n}"` : 'Not iptal edildi.'; } },
+            { icon: '🧮', label: 'Hesapla', action: () => { const q = prompt('İşlem yaz (örn: 25*4):'); try { return q ? `Sonuç: ${eval(q)}` : 'İşlem girilmedi.'; } catch { return 'Geçersiz işlem!'; } } },
+            { icon: '⏱️', label: 'Sayaç 1dk', action: () => { setTimeout(() => alert('⏰ 1 dakikalık süre doldu!'), 60000); return '1 dakikalık geri sayım başlatıldı.'; } },
+            { icon: '🔍', label: 'Google', action: () => { window.open('https://google.com', '_blank'); return 'Google açılıyor...'; } },
+            { icon: '▶️', label: 'YouTube', action: () => { window.open('https://youtube.com', '_blank'); return 'YouTube açılıyor...'; } },
+            { icon: '🐙', label: 'GitHub', action: () => { window.open('https://github.com', '_blank'); return 'GitHub açılıyor...'; } },
+            { icon: '🎨', label: 'Tema Değiş', action: () => { document.body.style.background = `hsl(${Math.random()*360}, 40%, 15%)`; return 'Arka plan rengi güncellendi!'; } },
+            { icon: '📢', label: 'Sesli Oku', action: () => { const msg = new SpeechSynthesisUtterance(assistantText.innerText); msg.lang = 'tr-TR'; speechSynthesis.speak(msg); return 'Metin seslendiriliyor...'; } },
+            { icon: '📋', label: 'Kopyala', action: () => { navigator.clipboard.writeText(assistantText.innerText); return 'Balondaki mesaj panoya kopyalandı!'; } },
+            { icon: '🧹', label: 'Temizle', action: () => 'Ekran temizlendi. Yeni komutunu bekliyorum.' },
+            { icon: '⚡', label: 'Hız Modu', action: () => 'Performans modu aktif edildi.' },
+            { icon: '🛡️', label: 'Güvenlik', action: () => 'Tüm veriler yerel tarayıcıda güvende.' },
+            { icon: '🎯', label: 'Hedef', action: () => 'Bugünkü hedef: Uygulamayı başarıyla yayınlamak!' },
+            { icon: '❓', label: 'Yardım', action: () => 'Herhangi bir butona dokunarak hızlı işlem yapabilir veya yukarıya mesaj yazabilirsin.' }
+        ];
+
+        // Butonları ekrana yerleştir
+        buttons.forEach(btn => {
+            const el = document.createElement('div');
+            el.className = 'grid-btn';
+            el.innerHTML = `<span class="icon">${btn.icon}</span><span>${btn.label}</span>`;
+            el.onclick = () => {
+                assistantText.innerText = btn.action();
+            };
+            gridPanel.appendChild(el);
+        });
+
+        // Metin kutusundan mesaj gönderme
+        function sendMessage() {
+            const input = document.getElementById('user-input');
+            const val = input.value.trim();
+            if (!val) return;
+            
+            if (val.toLowerCase().includes('merhaba') || val.toLowerCase().includes('selam')) {
+                assistantText.innerText = 'Selam! Senin için ne yapabilirim?';
+            } else if (val.toLowerCase().includes('saat')) {
+                assistantText.innerText = `Saat şu an ${new Date().toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'})}.`;
+            } else {
+                assistantText.innerText = `Komut alındı: "${val}" — Bu özelliği yakında daha da geliştirebiliriz!`;
+            }
+            input.value = '';
+        }
+    </script>
+</body>
+  </html>
+  
