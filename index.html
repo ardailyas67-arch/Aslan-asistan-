@@ -8,7 +8,7 @@
   :root {
     --neon: #d8b4fe;
     --border: rgba(216, 180, 254, 0.35);
-    --glow: rgba(192, 132, 252, 0.5);
+    --glow: rgba(192, 132, 252, 0.55);
     --card: rgba(24, 15, 42, 0.8);
     --txt: #f5f3ff;
   }
@@ -62,13 +62,11 @@
 </style>
 </head>
 <body>
-
 <svg class="bg-svg" viewBox="0 0 400 700" fill="none" stroke="#c084fc" stroke-width="1">
   <circle cx="200" cy="180" r="145"/><circle cx="200" cy="180" r="115" stroke-dasharray="6 6"/>
   <polygon points="200,35 325,252 75,252"/><polygon points="200,325 325,108 75,108"/>
   <circle cx="200" cy="520" r="165"/><circle cx="200" cy="520" r="130" stroke-dasharray="4 8"/>
 </svg>
-
 <div class="top">
   <div class="brand">🦋 Echidna OS <span class="clock" id="clk">10:36</span></div>
   <div class="top-btns">
@@ -76,7 +74,6 @@
     <div class="pill" id="shld" onclick="togShield()">🛡️ Kalkan: Aktif</div>
   </div>
 </div>
-
 <div class="left">
   <div class="hero">
     <div class="avatar" id="avt" onclick="showM('mApi')">🦋</div>
@@ -87,7 +84,6 @@
     <button class="btn-main" onclick="runAI()">Sor</button>
   </div>
 </div>
-
 <div class="grid">
   <div class="tile" onclick="showM('mTr')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M5 9l2-4 2 4M15 16h4M17 15v4"/></svg><span class="lbl">İç Çeviri</span></div>
   <div class="tile" onclick="showM('mSr')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.35-4.35M17 4v3M15.5 5.5h3"/></svg><span class="lbl">Temiz Arama</span></div>
@@ -105,3 +101,385 @@
   <div class="tile" onclick="runAI('Tek cümlelik keskin bir motivasyon sözü söyle.')"><svg viewBox="0 0 24 24"><path d="M19 5L9 15M6 12l6 6M4 20l3-3M14 5h5v5"/></svg><span class="lbl">Murasame</span></div>
   <div class="tile" onclick="runAI('Beatrice gibi sanırım diyerek kısa bir tavsiye ver.')"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8v6M9 11h6"/></svg><span class="lbl">Beatrice</span></div>
   <div class="tile" onclick="okuPano()"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h4"/></svg><span class="lbl">Pano Oku</span></div>
+  <div class="tile" onclick="sayac()"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M10 2h4M12 2v3M12 13l3-3"/></svg><span class="lbl">Odak Sayaç</span></div>
+
+  <div class="tile" onclick="sesli()"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><span class="lbl">Sesli Not</span></div>
+  <div class="tile" onclick="openApps()"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.5-1.5"/></svg><span class="lbl">Uygulamalar</span></div>
+  <div class="tile" onclick="document.body.classList.toggle('night')"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 1 0 9 9 9 9 0 1 1-9-9z"/></svg><span class="lbl">Gece Modu</span></div>
+  <div class="tile" onclick="showM('mApi')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg><span class="lbl">Sistem</span></div>
+  <div class="tile" onclick="location.reload()"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span class="lbl">Yenile</span></div>
+</div>
+
+<div class="modal" id="mApi"><div class="card">
+  <h3><span>⚙️ API & Karakter</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <input type="password" id="apiKey" placeholder="AIzaSy... API Anahtarını yapıştır">
+  <span style="font-size:12px;">Echidna Avatar Resmi Seç:</span>
+  <input type="file" accept="image/*" onchange="yukleAvt(event)">
+  <button class="btn-main" onclick="kaydetApi()">Kaydet</button>
+</div></div>
+
+<div class="modal" id="mTr"><div class="card">
+  <h3><span>🌐 İç Çeviri</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <textarea id="trIn" rows="3" placeholder="Çevrilecek metin..."></textarea>
+  <button class="btn-main" onclick="cevirMetin()">Çevir</button>
+</div></div>
+
+<div class="modal" id="mSr"><div class="card">
+  <h3><span>🔍 Temiz Arama</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <input type="text" id="srIn" placeholder="Araştırılacak konu...">
+  <button class="btn-main" onclick="araMetin()">Araştır</button>
+</div></div>
+
+<div class="modal" id="mMs"><div class="card">
+  <h3><span>💬 Hızlı Mesaj</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <input type="text" id="msIn" placeholder="Mesaj konusu...">
+  <button class="btn-main" onclick="yazMesaj()">Yaz</button>
+</div></div>
+
+<div class="modal" id="mBg"><div class="card">
+  <h3><span>🎨 Arka Plan</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <input type="file" accept="image/*" onchange="yukleBg(event)">
+  <button class="btn-sec" onclick="sifirlaBg()">Sıfırla</button>
+</div></div>
+
+<div class="modal" id="mTl"><div class="card">
+  <h3><span>📞 Tuş Takımı</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <input type="tel" id="tlIn" placeholder="05XX...">
+  <button class="btn-main" onclick="araNo()">Ara</button>
+</div></div>
+
+<div class="modal" id="mRh"><div class="card">
+  <h3><span>📒 Rehberim</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <div id="rhList" style="max-height:110px;overflow-y:auto;font-size:12px;"></div>
+  <input type="text" id="rhAd" placeholder="İsim">
+  <input type="tel" id="rhNo" placeholder="Numara">
+  <button class="btn-main" onclick="ekleRehber()">Kişi Ekle</button>
+</div></div>
+
+<div class="modal" id="mGn"><div class="card">
+  <h3><span>📖 Cadı Günlüğü</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <textarea id="gnIn" rows="4" placeholder="Notlarını buraya yaz..."></textarea>
+  <button class="btn-main" onclick="kaydetGunluk()">Kaydet</button>
+</div></div>
+
+<div class="modal" id="mHs"><div class="card">
+  <h3><span>🧮 Hesapla</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <input type="text" id="hsIn" placeholder="Örn: 125 * 4 + 10">
+  <div id="hsOut" style="font-size:14px;font-weight:700;color:#4ade80;">Sonuç: -</div>
+  <button class="btn-main" onclick="hesapla()">Hesapla</button>
+</div></div>
+
+<div class="modal" id="mLn"><div class="card">
+  <h3><span>🎮 Uygulamalar & Oyunlar</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+  <div class="stitle">📱 Popüler Uygulamalar</div>
+  <div class="qgrid">
+    <button class="btn-sec" onclick="acApp('com.whatsapp')">WhatsApp</button>
+    <button class="btn-sec" onclick="acApp('com.google.android.youtube')">YouTube</button>
+    <button class="btn-sec" onclick="acApp('com.instagram.android')">Instagram</button>
+    <button class="btn-sec" onclick="acApp('ai.character.app')">c.ai</button>
+    <button class="btn-sec" onclick="acApp('com.zhiliaoapp.musically')">TikTok</button>
+    <button class="btn-sec" onclick="acApp('com.spotify.music')">Spotify</button>
+    <button class="btn-sec" onclick="acApp('org.telegram.messenger')">Telegram</button>
+    <button class="btn-sec" onclick="acApp('com.discord')">Discord</button>
+    <button class="btn-sec" onclick="acApp('com.android.settings')">Ayarlar</button>
+  </div>
+  <div class="stitle">🕹️ Popüler Oyunlar</div>
+  <div class="qgrid">
+    <button class="btn-sec" onclick="acApp('com.tencent.ig')">PUBG Mobile</button>
+    <button class="btn-sec" onclick="acApp('com.mojang.minecraftpe')">Minecraft</button>
+    <button class="btn-sec" onclick="acApp('com.supercell.brawlstars')">Brawl Stars</button>
+    <button class="btn-sec" onclick="acApp('com.roblox.client')">Roblox</button>
+    <button class="btn-sec" onclick="acApp('com.mobile.legends')">Mobile Legends</button>
+    <button class="btn-sec" onclick="acApp('jp.konami.pesam')">eFootball</button>
+    <button class="btn-sec" onclick="acApp('com.dts.freefireth')">Free Fire</button>
+    <button class="btn-sec" onclick="acApp('com.supercell.clashroyale')">Clash Royale</button>
+    <button class="btn-sec" onclick="acApp('com.miHoYo.GenshinImpact')">Genshin</button>
+  </div>
+  <div class="stitle">⭐ Özel Eklediklerin</div>
+  <div id="appList" style="max-height:90px;overflow-y:auto;font-size:12px;"></div>
+  <input type="text" id="appAd" placeholder="Oyun/Uygulama Adı">
+  <input type="text" id="appPkg" placeholder="Paket Adı veya Site">
+  <button class="btn-main" onclick="ekleApp()">Listeye Ekle</button>
+</div></div>
+    <script>
+const msgEl = document.getElementById('msg');
+const inpEl = document.getElementById('inp');
+let shieldOn = true;
+let wakeLock = null;
+
+setInterval(() => {
+  const d = new Date();
+  document.getElementById('clk').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}, 1000);
+
+window.onload = () => {
+  const k = localStorage.getItem('gemini_key');
+  if (k) document.getElementById('apiKey').value = k;
+  const bg = localStorage.getItem('bg');
+  if (bg) document.body.style.backgroundImage = 'url(' + bg + ')';
+  const av = localStorage.getItem('avt');
+  if (av) {
+    const img = document.createElement('img');
+    img.src = av;
+    const box = document.getElementById('avt');
+    box.textContent = '';
+    box.appendChild(img);
+  }
+};
+
+function showM(id) { document.getElementById(id).style.display = 'flex'; }
+function hideM() { document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); }
+
+function togOneHand() {
+  document.body.classList.toggle('onehand');
+  const on = document.body.classList.contains('onehand');
+  document.getElementById('ohBtn').textContent = on ? '🖐️ Tam Boy' : '🫴 Tek El';
+  msgEl.textContent = on ? 'Tek el modu aktif: Tuşlar aşağı indirildi.' : 'Normal görünüme dönüldü.';
+}
+
+async function togWake() {
+  const lbl = document.getElementById('wkLbl');
+  try {
+    if (!wakeLock && 'wakeLock' in navigator) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      lbl.textContent = 'Açık: AKTİF';
+      lbl.style.color = '#4ade80';
+      msgEl.textContent = '💡 Ekran kilidi devre dışı: Ekran açık kalacak.';
+    } else if (wakeLock) {
+      await wakeLock.release();
+      wakeLock = null;
+      lbl.textContent = 'Ekran Açık';
+      lbl.style.color = '#f3e8ff';
+      msgEl.textContent = 'Ekran zaman aşımı normale döndü.';
+    } else {
+      msgEl.textContent = 'Tarayıcın ekranı açık tutmayı desteklemiyor.';
+    }
+  } catch (e) { msgEl.textContent = 'Ekran açık tutma izni alınamadı.'; }
+}
+
+function kaydetApi() {
+  const k = document.getElementById('apiKey').value.trim();
+  if (k) {
+    localStorage.setItem('gemini_key', k);
+    msgEl.textContent = 'API anahtarı mühürlendi! Artık sorabilirsin.';
+  }
+  hideM();
+}
+
+function yukleAvt(e) {
+  const f = e.target.files.item(0);
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    localStorage.setItem('avt', r.result);
+    const img = document.createElement('img');
+    img.src = r.result;
+    const box = document.getElementById('avt');
+    box.textContent = '';
+    box.appendChild(img);
+  };
+  r.readAsDataURL(f);
+}
+
+function yukleBg(e) {
+  const f = e.target.files.item(0);
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    localStorage.setItem('bg', r.result);
+    document.body.style.backgroundImage = 'url(' + r.result + ')';
+    hideM();
+  };
+  r.readAsDataURL(f);
+}
+
+function sifirlaBg() { localStorage.removeItem('bg'); location.reload(); }
+function araNo() { location.href = 'tel:' + document.getElementById('tlIn').value; }
+function cevirMetin() { const v = document.getElementById('trIn').value; hideM(); runAI('Şunu Türkçeye veya İngilizceye çevir: ' + v); }
+function araMetin() { const v = document.getElementById('srIn').value; hideM(); runAI('Şu konuyu kısa maddelerle özetle: ' + v); }
+function yazMesaj() { const v = document.getElementById('msIn').value; hideM(); runAI('Şu konuda kısa mesaj yaz: ' + v); }
+
+async function runAI(customPrompt) {
+  const p = customPrompt || inpEl.value.trim();
+  if (!p) return;
+  if (!customPrompt) inpEl.value = '';
+  const key = localStorage.getItem('gemini_key');
+  if (!key) {
+    msgEl.textContent = 'Önce Sistem (⚙️) butonuna basıp Gemini API anahtarını girmelisin!';
+    showM('mApi');
+    return;
+  }
+  msgEl.textContent = 'Düşünüyorum... 🦋';
+  try {
+    const host = ['generativelanguage', 'googleapis', 'com'].join('.');
+    const url = 'https://' + host + '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + key;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: 'Sen Re:Zero evrenindeki Echidna tarzında zeki, hafif gizemli ve yardımsever bir Türkçe asistansın. Yanıtlarını kısa, net ve anlaşılır tut. İstek: ' + p }] }]
+      })
+    });
+    const data = await res.json();
+    if (data.error) {
+      msgEl.textContent = 'API Hatası: ' + data.error.message;
+    } else {
+      msgEl.textContent = data.candidates.at(0).content.parts.at(0).text || 'Yanıt alınamadı.';
+    }
+  } catch (err) {
+    msgEl.textContent = 'Bağlantı hatası: ' + err.message;
+  }
+}
+
+function getList(k) {
+  try { return JSON.parse(localStorage.getItem(k)) || new Array(); }
+  catch (e) { return new Array(); }
+}
+
+function openRehber() { renderRehber(); showM('mRh'); }
+function renderRehber() {
+  const list = getList('rehber');
+  const el = document.getElementById('rhList');
+  el.textContent = list.length ? '' : 'Henüz kayıtlı kişi yok.';
+  list.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    const info = document.createElement('span');
+    info.textContent = item.ad + ' (' + item.no + ')';
+    const acts = document.createElement('span');
+    const call = document.createElement('a');
+    call.href = 'tel:' + item.no;
+    call.textContent = '📞 ';
+    call.style.textDecoration = 'none';
+    const del = document.createElement('span');
+    del.textContent = '✖';
+    del.style.color = '#f87171';
+    del.style.cursor = 'pointer';
+    del.onclick = () => silRehber(i);
+    acts.appendChild(call);
+    acts.appendChild(del);
+    row.appendChild(info);
+    row.appendChild(acts);
+    el.appendChild(row);
+  });
+}
+function ekleRehber() {
+  const ad = document.getElementById('rhAd').value.trim();
+  const no = document.getElementById('rhNo').value.trim();
+  if (!ad || !no) return;
+  const list = getList('rehber');
+  list.push({ ad, no });
+  localStorage.setItem('rehber', JSON.stringify(list));
+  document.getElementById('rhAd').value = '';
+  document.getElementById('rhNo').value = '';
+  renderRehber();
+}
+function silRehber(i) {
+  const list = getList('rehber');
+  list.splice(i, 1);
+  localStorage.setItem('rehber', JSON.stringify(list));
+  renderRehber();
+}
+
+function openGunluk() { document.getElementById('gnIn').value = localStorage.getItem('gunluk') || ''; showM('mGn'); }
+function kaydetGunluk() {
+  localStorage.setItem('gunluk', document.getElementById('gnIn').value);
+  msgEl.textContent = 'Cadı Günlüğü mühürlendi ve kaydedildi.';
+  hideM();
+}
+
+function hesapla() {
+  try {
+    const expr = document.getElementById('hsIn').value.replace(/[^0-9+\-*/().]/g, '');
+    const val = Function('"use strict";return (' + expr + ')')();
+    document.getElementById('hsOut').textContent = 'Sonuç: ' + val;
+  } catch (e) { document.getElementById('hsOut').textContent = 'Geçersiz işlem!'; }
+}
+
+function togFull() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+function togShield() {
+  shieldOn = !shieldOn;
+  const s = document.getElementById('shld');
+  s.textContent = shieldOn ? '🛡️ Kalkan: Aktif' : '⚠️ Kalkan: Kapalı';
+  s.style.color = shieldOn ? '#4ade80' : '#facc15';
+}
+
+async function okuPano() {
+  try {
+    const txt = await navigator.clipboard.readText();
+    if (txt) {
+      inpEl.value = txt;
+      msgEl.textContent = 'Panodaki metin kutuya aktarıldı.';
+    } else msgEl.textContent = 'Panoda metin bulunamadı.';
+  } catch (e) { msgEl.textContent = 'Tarayıcı pano okuma izni vermedi.'; }
+}
+
+function sayac() {
+  msgEl.textContent = '⏱️ 25 dakikalık odak sayacı başlatıldı!';
+  setTimeout(() => alert('⏱️ 25 dakikalık odak süren doldu!'), 25 * 60 * 1000);
+}
+
+function sesli() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { msgEl.textContent = 'Tarayıcın sesli girişi desteklemiyor.'; return; }
+  const rec = new SR();
+  rec.lang = 'tr-TR';
+  msgEl.textContent = '🎙️ Dinliyorum, konuşabilirsin...';
+  rec.onresult = (e) => {
+    const text = e.results.item(0).item(0).transcript;
+    inpEl.value = text;
+    runAI(text);
+  };
+  rec.onerror = () => msgEl.textContent = 'Ses algılanamadı.';
+  rec.start();
+}
+
+function openApps() { renderApps(); showM('mLn'); }
+function renderApps() {
+  const list = getList('apps');
+  const el = document.getElementById('appList');
+  el.textContent = list.length ? '' : 'Henüz özel oyun/uygulama eklenmedi.';
+  list.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    const name = document.createElement('span');
+    name.textContent = '🚀 ' + item.ad;
+    name.style.cursor = 'pointer';
+    name.style.flex = '1';
+    name.onclick = () => acApp(item.pkg);
+    const del = document.createElement('span');
+    del.textContent = '✖';
+    del.style.color = '#f87171';
+    del.style.cursor = 'pointer';
+    del.onclick = () => silApp(i);
+    row.appendChild(name);
+    row.appendChild(del);
+    el.appendChild(row);
+  });
+}
+function ekleApp() {
+  const ad = document.getElementById('appAd').value.trim();
+  const pkg = document.getElementById('appPkg').value.trim();
+  if (!ad || !pkg) return;
+  const list = getList('apps');
+  list.push({ ad, pkg });
+  localStorage.setItem('apps', JSON.stringify(list));
+  document.getElementById('appAd').value = '';
+  document.getElementById('appPkg').value = '';
+  renderApps();
+}
+function silApp(i) {
+  const list = getList('apps');
+  list.splice(i, 1);
+  localStorage.setItem('apps', JSON.stringify(list));
+  renderApps();
+}
+function acApp(pkg) {
+  if (pkg.includes('.') && !pkg.includes('/') && !pkg.startsWith('http')) {
+    location.href = 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + pkg + ';end';
+  } else {
+      
