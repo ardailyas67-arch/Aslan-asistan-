@@ -184,3 +184,52 @@
   <button class="btn-main" onclick="location.href='tel:'+document.getElementById('tlIn').value">Ara</button>
 </div></div>
 
+<!-- Diğer Örnek Modal: Notlar veya Hatırlatıcı -->
+<div class="modal" id="mNt"><div class="card">
+    <h3><span>📝 Hızlı Not</span><span style="cursor:pointer" onclick="hideM()">✖</span></h3>
+    <textarea id="ntIn" rows="4" placeholder="Notunuzu buraya yazın..."></textarea>
+    <button class="btn-main" onclick="kaydetNot()">Kaydet</button>
+</div></div>
+
+<!-- Temel JavaScript İşlevleri -->
+<script>
+    // Modalları kapatma fonksiyonu
+    function hideM() {
+        document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+    }
+
+    // Modal açma fonksiyonu (Örn: showM('mBg'))
+    function showM(id) {
+        hideM();
+        document.getElementById(id).style.display = 'flex';
+    }
+
+    // Arka plan yükleme ve kaydetme (177. satırdaki yukleBg fonksiyonu)
+    function yukleBg(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            localStorage.setItem('bg', e.target.result);
+            document.body.style.backgroundImage = `url(${e.target.result})`;
+            hideM();
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Sayfa açıldığında kayıtlı arka planı yükleme
+    window.onload = function() {
+        const savedBg = localStorage.getItem('bg');
+        if (savedBg) {
+            document.body.style.backgroundImage = `url(${savedBg})`;
+        }
+    };
+
+    // Yapay zeka mesaj oluşturma fonksiyonu (172. satırdaki runAI fonksiyonu)
+    function runAI(prompt) {
+        console.log("AI İsteği:", prompt);
+        // Buraya API bağlantısı veya yönlendirme kodu eklenecek
+    }
+</script>
+</body>
+</html>
